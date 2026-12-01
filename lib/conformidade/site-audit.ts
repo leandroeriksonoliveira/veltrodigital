@@ -54,7 +54,7 @@ async function fetchSameOriginScripts(html: string, pageUrl: string): Promise<st
   return chunks.join('\n');
 }
 
-const TEAM_HINTS = ['profissional', 'corpo-clinico', 'corpo clinico', 'equipe medica', 'equipe médica', 'corpo clinico'];
+const TEAM_HINTS = ['profission', 'corpo-clinico', 'corpo clinico', 'corpo clínico', 'equipe medica', 'equipe médica'];
 
 function teamPages(html: string, pageUrl: string): string[] {
   const found: string[] = [];

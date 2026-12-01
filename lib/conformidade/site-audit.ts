@@ -153,6 +153,18 @@ export async function fetchSiteEvidence(url: string): Promise<SiteEvidence> {
 
   const html = await res.text();
   const finalUrl = res.url || normalized;
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const rawTitle = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+  const head = `${rawTitle}\n${html.slice(0, 12000)}`.toLowerCase();
+  if (
+    head.includes('just a moment') ||
+    head.includes('cf-browser-verification') ||
+    head.includes('challenge-platform') ||
+    head.includes('cdn-cgi/challenge-platform') ||
+    head.includes('checking your browser')
+  ) {
+    throw new Error('O site pediu uma verificação e a leitura automática não passou.');
+  }
   const extraSource = await fetchSameOriginScripts(html, finalUrl);
   const signals = extractSiteSignals(html, finalUrl, extraSource);
 
@@ -186,27 +198,21 @@ export async function fetchSiteEvidence(url: string): Promise<SiteEvidence> {
       legalFetched.push({ href, ok: false, text_len: 0 });
     }
   }
-  const teamNotes: string[] = [];
   for (const href of teamPages(html, finalUrl)) {
     try {
       let pageRes = await fetchPublicPage(href);
       if (!pageRes.ok && href.endsWith('/')) pageRes = await fetchPublicPage(href.slice(0, -1));
       const raw = await pageRes.text();
-      const crmInPage = (raw.match(/CRM-BA|CRM\s+\d{4,7}/gi) || []).length;
-      teamNotes.push(`${pageRes.status}:${crmInPage}:${pageRes.url}`);
       if (!pageRes.ok) continue;
       const pageText = stripHtml(raw).slice(0, 25000);
       if (pageText) {
         signals.visible_text = `${signals.visible_text || ''}\n${pageText}`.slice(0, 80000);
       }
-    } catch (error) {
-      teamNotes.push(`erro:${error instanceof Error ? error.message : 'falha'}`);
+    } catch {
+      /* a página da equipe é complemento; a home segue valendo */
     }
   }
   refreshCrm(signals);
-  console.info(
-    `[analisador] final=${finalUrl} title=${(signals.title || '').slice(0, 80)} html=${html.length} ${teamNotes.join(' | ') || 'sem-equipe'} crm=${signals.crm_matches.length}`,
-  );
   signals.legal_pages_fetched = legalFetched;
 
   const mergedLower = `${html}\n${signals.visible_text || ''}`.toLowerCase();

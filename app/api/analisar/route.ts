@@ -127,6 +127,9 @@ export async function POST(req: NextRequest) {
         if (detail === 'Site não encontrado.' || /fetch failed/i.test(detail)) {
           return NextResponse.json({ error: 'Site não encontrado.' }, { status: 404 });
         }
+        if (detail === 'O site pediu uma verificação e a leitura automática não passou.') {
+          return NextResponse.json({ error: detail }, { status: 422 });
+        }
         throw err;
       }
     }

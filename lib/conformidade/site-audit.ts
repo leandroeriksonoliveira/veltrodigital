@@ -203,7 +203,9 @@ export async function fetchSiteEvidence(url: string): Promise<SiteEvidence> {
     }
   }
   refreshCrm(signals);
-  console.info(`[analisador] ${teamNotes.join(' | ') || 'sem-equipe'} crm=${signals.crm_matches.length}`);
+  console.info(
+    `[analisador] final=${finalUrl} title=${(signals.title || '').slice(0, 80)} html=${html.length} ${teamNotes.join(' | ') || 'sem-equipe'} crm=${signals.crm_matches.length}`,
+  );
   signals.legal_pages_fetched = legalFetched;
 
   const mergedLower = `${html}\n${signals.visible_text || ''}`.toLowerCase();

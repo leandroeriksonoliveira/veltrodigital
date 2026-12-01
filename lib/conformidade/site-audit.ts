@@ -81,6 +81,14 @@ function teamPages(html: string, pageUrl: string): string[] {
     found.push(abs);
     if (found.length >= 2) break;
   }
+  if (found.length < 2 && /consulta|especialidade|cirurgia|conv[eê]nio|cl[ií]nica|m[eé]dic/i.test(stripHtml(html))) {
+    for (const path of ['/profissionais/', '/equipe/']) {
+      const abs = `${origin}${path}`;
+      if (seen.has(abs) || found.length >= 2) continue;
+      seen.add(abs);
+      found.push(abs);
+    }
+  }
   return found;
 }
 
@@ -179,7 +187,8 @@ export async function fetchSiteEvidence(url: string): Promise<SiteEvidence> {
   }
   for (const href of teamPages(html, finalUrl)) {
     try {
-      const pageRes = await fetchPage(href);
+      let pageRes = await fetchPublicPage(href);
+      if (!pageRes.ok && href.endsWith('/')) pageRes = await fetchPublicPage(href.slice(0, -1));
       if (!pageRes.ok) continue;
       const pageText = stripHtml(await pageRes.text()).slice(0, 25000);
       if (pageText) {
@@ -190,6 +199,9 @@ export async function fetchSiteEvidence(url: string): Promise<SiteEvidence> {
     }
   }
   refreshCrm(signals);
+  console.info(
+    `[analisador] equipe crm=${signals.crm_matches.length} rqe=${signals.rqe_matches.length}`,
+  );
   signals.legal_pages_fetched = legalFetched;
 
   const mergedLower = `${html}\n${signals.visible_text || ''}`.toLowerCase();

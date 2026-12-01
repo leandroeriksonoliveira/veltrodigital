@@ -185,23 +185,25 @@ export async function fetchSiteEvidence(url: string): Promise<SiteEvidence> {
       legalFetched.push({ href, ok: false, text_len: 0 });
     }
   }
+  const teamNotes: string[] = [];
   for (const href of teamPages(html, finalUrl)) {
     try {
       let pageRes = await fetchPublicPage(href);
       if (!pageRes.ok && href.endsWith('/')) pageRes = await fetchPublicPage(href.slice(0, -1));
+      const raw = await pageRes.text();
+      const crmInPage = (raw.match(/CRM-BA|CRM\s+\d{4,7}/gi) || []).length;
+      teamNotes.push(`${pageRes.status}:${crmInPage}:${pageRes.url}`);
       if (!pageRes.ok) continue;
-      const pageText = stripHtml(await pageRes.text()).slice(0, 25000);
+      const pageText = stripHtml(raw).slice(0, 25000);
       if (pageText) {
         signals.visible_text = `${signals.visible_text || ''}\n${pageText}`.slice(0, 80000);
       }
-    } catch {
-      /* a página da equipe é complemento; a home segue valendo */
+    } catch (error) {
+      teamNotes.push(`erro:${error instanceof Error ? error.message : 'falha'}`);
     }
   }
   refreshCrm(signals);
-  console.info(
-    `[analisador] equipe crm=${signals.crm_matches.length} rqe=${signals.rqe_matches.length}`,
-  );
+  console.info(`[analisador] ${teamNotes.join(' | ') || 'sem-equipe'} crm=${signals.crm_matches.length}`);
   signals.legal_pages_fetched = legalFetched;
 
   const mergedLower = `${html}\n${signals.visible_text || ''}`.toLowerCase();

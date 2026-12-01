@@ -18,6 +18,7 @@ import { notifyCommercial } from '@/lib/conformidade/notify';
 import { PROFESSION_LABELS, type InputType, type Profession } from '@/lib/conformidade/types';
 
 export const runtime = 'nodejs';
+export const preferredRegion = 'gru1';
 export const maxDuration = 90;
 
 const BodySchema = z

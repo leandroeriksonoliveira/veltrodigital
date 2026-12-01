@@ -13,7 +13,7 @@
       "title": "Número do CRM com UF e a palavra \"MÉDICO(A)\" exibidos",
       "desc": "Ex: \"CRM/RJ 123456 – Médico\". O número do CRM com o estado de registro é obrigatório em qualquer publicidade. (Art. 4º, Res. 2.336/2023)",
       "laws": "Obrigatório; CFM 2.336/2023; Obrigatório",
-      "prof": "psicologo",
+      "prof": "medico",
       "risk": null
     },
     {

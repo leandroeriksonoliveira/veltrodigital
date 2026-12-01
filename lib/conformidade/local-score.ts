@@ -247,7 +247,7 @@ function detectArea(conselho: string, siteText: string): string {
   // "OAB 205" é o Provimento, comum em site institucional, e não conta como inscrição.
   // CRMV antes de CRM. CREFITO antes de CREF.
   if (RE_CRMV.test(t)) return 'veterinario';
-  if (/\bcrm\s*\/?\s*[a-z]{2}\b|\bcrm\s*\d{4,}/.test(t)) return 'medico';
+  if (/\bcrm(?!v)\s*[-/]?\s*(?:[a-z]{2}\s*[-/]?\s*)?\d{4,7}\b/.test(t)) return 'medico';
   // O script do Mac pega CRP 123456 e CRP/SP. O coletor do site também acha CRP 06/123456.
   if (/\bcrp[-\s]?\d{3,}|\bcrp\s*\/?\s*[a-z]{2}\b|\bcrp[-\s]?\d{1,2}\s*\/\s*\d{2,7}/.test(t)) return 'psicologo';
   if (/\bcrefito\s*[-\s]?\d|\bcrefito\s*\/?\s*[a-z]{2}\b/.test(t)) return 'fisio';
@@ -622,7 +622,7 @@ export function scoreFromEvidence(evidence: LocalEvidence): {
       status = reg.status;
       evidenceNote = reg.evidenceNote;
     } else if (titleL.includes('crm') && (titleL.includes('médico') || titleL.includes('medico') || titleL.includes('uf'))) {
-      if (signals.crm_matches.length || /crm\s*\/?\s*[a-z]{2}\s*\d+/.test(text)) {
+      if (signals.crm_matches.length || /\bcrm(?!v)\s*[-/]?\s*(?:[a-z]{2}\s*[-/]?\s*)?\d{4,7}\b/.test(text)) {
         status = 'conforme';
         evidenceNote = `CRM detectado: ${(signals.crm_matches.slice(0, 3).join(', ') || 'no texto')}`;
       } else {

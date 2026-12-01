@@ -3,7 +3,7 @@
  * Alinhado ao skill site-compliance-audit e ao script local Conformidade Digital.
  */
 
-import { extractSiteSignals, type SiteSignals } from './site-signals';
+import { CRM_RE, extractSiteSignals, type SiteSignals } from './site-signals';
 
 export interface SiteEvidence {
   url: string;
@@ -52,6 +52,46 @@ async function fetchSameOriginScripts(html: string, pageUrl: string): Promise<st
     }
   }
   return chunks.join('\n');
+}
+
+const TEAM_HINTS = ['profissional', 'corpo-clinico', 'corpo clinico', 'equipe medica', 'equipe médica', 'corpo clinico'];
+
+function teamPages(html: string, pageUrl: string): string[] {
+  const found: string[] = [];
+  const seen = new Set<string>();
+  let origin = '';
+  try {
+    origin = new URL(pageUrl).origin;
+  } catch {
+    return found;
+  }
+  const re = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(html))) {
+    const blob = `${stripHtml(match[2])} ${match[1]}`.toLowerCase();
+    if (!TEAM_HINTS.some((hint) => blob.includes(hint))) continue;
+    let abs = '';
+    try {
+      abs = new URL(match[1], pageUrl).toString().split('#')[0];
+    } catch {
+      continue;
+    }
+    if (!abs.startsWith(origin) || seen.has(abs) || abs.replace(/\/$/, '') === pageUrl.replace(/\/$/, '')) continue;
+    seen.add(abs);
+    found.push(abs);
+    if (found.length >= 2) break;
+  }
+  return found;
+}
+
+function refreshCrm(signals: SiteSignals): void {
+  const text = signals.visible_text || '';
+  const crm = new Set<string>();
+  const rqe = new Set<string>();
+  for (const match of text.matchAll(new RegExp(CRM_RE.source, 'gi'))) crm.add(match[0]);
+  for (const match of text.matchAll(/\bRQE\s*[:\-]?\s*\d{2,7}\b/gi)) rqe.add(match[0]);
+  if (crm.size) signals.crm_matches = [...crm].slice(0, 10);
+  if (rqe.size) signals.rqe_matches = [...rqe].slice(0, 10);
 }
 
 function stripHtml(html: string): string {
@@ -137,6 +177,19 @@ export async function fetchSiteEvidence(url: string): Promise<SiteEvidence> {
       legalFetched.push({ href, ok: false, text_len: 0 });
     }
   }
+  for (const href of teamPages(html, finalUrl)) {
+    try {
+      const pageRes = await fetchPage(href);
+      if (!pageRes.ok) continue;
+      const pageText = stripHtml(await pageRes.text()).slice(0, 25000);
+      if (pageText) {
+        signals.visible_text = `${signals.visible_text || ''}\n${pageText}`.slice(0, 80000);
+      }
+    } catch {
+      /* a página da equipe é complemento; a home segue valendo */
+    }
+  }
+  refreshCrm(signals);
   signals.legal_pages_fetched = legalFetched;
 
   const mergedLower = `${html}\n${signals.visible_text || ''}`.toLowerCase();

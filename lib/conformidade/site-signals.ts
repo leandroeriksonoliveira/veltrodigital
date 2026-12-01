@@ -73,6 +73,9 @@ function absolutize(base: string, href: string): string {
   }
 }
 
+/** CRM/UF, CRM-UF e CRM seguido do número. Não casa CRMV. */
+export const CRM_RE = /\bCRM(?!V)\s*[-/]?\s*(?:[A-Za-z]{2}\s*[-/]?\s*)?\d{4,7}\b/i;
+
 function uniqueMatches(text: string, re: RegExp): string[] {
   const out = new Set<string>();
   const flags = re.flags.includes('g') ? re.flags : `${re.flags}g`;
@@ -275,7 +278,7 @@ export function extractSiteSignals(html: string, baseUrl: string, extraSource = 
     legal_links,
     forms_count: forms.length,
     forms,
-    crm_matches: uniqueMatches(text, /\bCRM\s*\/?\s*[A-Z]{2}\s*\d{2,7}\b/i).slice(0, 10),
+    crm_matches: uniqueMatches(text, CRM_RE).slice(0, 10),
     crp_matches: uniqueMatches(text, /\bCRP[-\s]?\d{1,2}\s*\/\s*\d{2,7}(?:-\d)?\b/i).slice(0, 10),
     rqe_matches: uniqueMatches(text, /\bRQE\s*[:\-]?\s*\d{2,7}\b/i).slice(0, 10),
     cro_matches: uniqueMatches(text, /\bCRO\s*\/?\s*[A-Z]{2}\s*\d{2,7}\b/i).slice(0, 10),

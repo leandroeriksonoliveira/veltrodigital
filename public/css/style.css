@@ -162,6 +162,7 @@ section.section-tight { padding:32px 0; }
 .hero-actions { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
 .hero-stats   { display:flex; gap:48px; margin-top:64px; flex-wrap:wrap; }
 .stat-number  { font-family:var(--font-display); font-size:2.2rem; font-weight:800; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; }
+.stat-number.stat-word { font-size:1.35rem; line-height:1.15; padding-top:6px; }
 .stat-label   { font-size:0.85rem; color:var(--text-muted); margin-top:4px; }
 
 .segment-hero { min-height:auto; display:flex; align-items:center; position:relative; overflow:hidden; padding:96px 0 44px; }

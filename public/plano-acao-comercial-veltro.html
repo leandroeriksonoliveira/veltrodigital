@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ação Comercial — Veltro Digital</title>
+<style>
+  :root {
+    --primary: #1F3A5F;
+    --accent: #E8A33D;
+    --bg: #F4F6F9;
+    --card: #FFFFFF;
+    --text: #1E2A38;
+    --muted: #5B6B7D;
+    --border: #DDE3EA;
+    --ok: #2E7D5B;
+    --warn: #B26A00;
+    --danger: #9B2C2C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 2.5rem 1.25rem 2rem;
+  }
+  header .container { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 .4rem; font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+  header p { margin: 0; opacity: .9; max-width: 820px; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 1rem;
+    max-width: 1120px;
+    display: flex;
+    gap: .25rem;
+    white-space: nowrap;
+  }
+  nav a {
+    display: block;
+    padding: .9rem .85rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .92rem;
+    border-bottom: 3px solid transparent;
+  }
+  nav a:hover { border-bottom-color: var(--accent); }
+  main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    scroll-margin-top: 60px;
+  }
+  h2 {
+    margin: 0 0 1rem;
+    color: var(--primary);
+    font-size: 1.35rem;
+    border-left: 5px solid var(--accent);
+    padding-left: .65rem;
+  }
+  h3 { color: var(--primary); font-size: 1.08rem; margin: 1.2rem 0 .5rem; }
+  h4 { margin: 0 0 .5rem; color: var(--primary); }
+  .note {
+    background: #FFF8EC;
+    border: 1px solid #F3D9A4;
+    border-radius: 8px;
+    padding: .9rem 1rem;
+    font-size: .92rem;
+    color: #5a4300;
+    margin-bottom: 1rem;
+  }
+  .note.ok {
+    background: #E3F4EC;
+    border-color: #B7E0C8;
+    color: #1F5A3D;
+  }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .kpi {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 1rem;
+    border-top: 4px solid var(--accent);
+  }
+  .kpi strong { display: block; font-size: 1.5rem; color: var(--primary); }
+  .kpi span { font-size: .88rem; color: var(--muted); }
+  .swot { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .swot > div { border-radius: 8px; padding: 1rem; }
+  .swot ul { margin: 0; padding-left: 1.1rem; font-size: .93rem; }
+  .swot li { margin-bottom: .4rem; }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem;
+    background: #fff;
+  }
+  .card h3 { margin-top: 0; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 720px; }
+  th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: .65rem .7rem;
+  }
+  td { padding: .6rem .7rem; border-top: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFBFC; }
+  .tag {
+    display: inline-block;
+    font-size: .75rem;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    background: #E6EEF7;
+    color: var(--primary);
+    font-weight: 700;
+    margin-right: .25rem;
+  }
+  .tag.ok { background: #E3F4EC; color: var(--ok); }
+  .tag.warn { background: #FFF1D6; color: var(--warn); }
+  .tag.danger { background: #FDECEC; color: var(--danger); }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: .55rem 0 .55rem 2.6rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: .55rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .quote {
+    border-left: 4px solid var(--accent);
+    padding: .75rem 1rem;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--muted);
+    margin: 1rem 0;
+  }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1rem 1rem 2rem; }
+  @media (max-width: 640px) {
+    section { padding: 1.1rem; }
+    nav a { padding: .8rem .6rem; font-size: .85rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Plano de Ação Comercial — Veltro Digital</h1>
+    <p>
+      Avaliação completa cruzando a documentação executiva (Volta Redonda e região) e a planilha
+      <em>Estrategia Veltro.xlsx</em>: melhoria do site, prospecção, SWOT complementar e modelo de
+      retenção (~R$&nbsp;5&nbsp;mil/mês) sem disponibilidade 100%.
+    </p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#leitura">Leitura</a></li>
+    <li><a href="#swot">SWOT</a></li>
+    <li><a href="#site">Site</a></li>
+    <li><a href="#empresas">Empresas</a></li>
+    <li><a href="#retainer">Retainer R$&nbsp;5k</a></li>
+    <li><a href="#matriz">Matriz</a></li>
+    <li><a href="#15dias">15 dias</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="leitura">
+    <h2>Leitura dos materiais</h2>
+    <div class="grid">
+      <div class="kpi"><strong>5</strong><span>ofertas S1–S5 já priorizadas no HTML</span></div>
+      <div class="kpi"><strong>33</strong><span>empresas mapeadas na documentação</span></div>
+      <div class="kpi"><strong>10</strong><span>contas Top para abordagem imediata</span></div>
+      <div class="kpi"><strong>8–12h</strong><span>horas/mês no retainer típico</span></div>
+    </div>
+    <div class="note" style="margin-top:1rem">
+      <strong>Diagnóstico:</strong> a planilha Excel ainda é um esboço (categorias + 1 exemplo de
+      “pressão de resultado”). O HTML executivo já está à frente — SWOT, 6 problemas, 5 serviços,
+      33 empresas e plano de 90 dias. Este documento completa o SWOT, transforma a ideia de
+      R$&nbsp;5&nbsp;mil/mês em produto com escopo/horas e define planos de site e prospecção.
+    </div>
+    <p>
+      Fontes: documentação executiva Volta Redonda e região · <em>Estrategia Veltro.xlsx</em> ·
+      site <a href="https://www.veltrodigital.com.br/" target="_blank" rel="noopener">veltrodigital.com.br</a>.
+    </p>
+  </section>
+
+  <section id="swot">
+    <h2>1. SWOT revisado e complementado</h2>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:0">
+      Base: SWOT do HTML + gaps da planilha (Suporte, Operação, Palestras, Comercial, Turno, Delivery,
+      Analytics) e realidade da Veltro (ME 2026, analisador LGPD, site atual).
+    </p>
+    <div class="swot">
+      <div style="background:#E3F4EC">
+        <h4><span class="tag ok">Forças</span> Manter e reforçar</h4>
+        <ul>
+          <li>Senioridade corporativa rara no Sul Fluminense (Cargill, US$&nbsp;5M+ em economia).</li>
+          <li>Capacidade ponta a ponta: ERP, dados/BI, LGPD, apps e integrações.</li>
+          <li>Analisador de Conformidade já no site (prova de produto).</li>
+          <li>Raízes em Volta Redonda + base comercial em São Paulo.</li>
+          <li><strong>Complemento Excel:</strong> linguagem de “turno / fábrica / overtime” — operação, não só marketing digital.</li>
+        </ul>
+      </div>
+      <div style="background:#FDECEC">
+        <h4><span class="tag danger">Fraquezas</span> Corrigir já</h4>
+        <ul>
+          <li>Site ainda soa “agência de sites/apps”, não “eficiência, dados e margem”.</li>
+          <li>Narrativa de anos inconsistente (site × CV × LinkedIn).</li>
+          <li>ME enxuta / dependência do fundador (prospecção + entrega + suporte).</li>
+          <li>Planilha sem matriz problema → oferta → preço → horas (só brainstorm).</li>
+          <li><strong>Complemento:</strong> falta pacote mensal padronizado; risco de virar “disponível 24h” se vender consultoria sem escopo.</li>
+        </ul>
+      </div>
+      <div style="background:#E6EEF7">
+        <h4><span class="tag">Oportunidades</span> Explorar</h4>
+        <ul>
+          <li>Cinturão industrial VR / BM / Resende / Porto Real.</li>
+          <li>Dores: margem, overtime, planilhas paralelas, sistemas isolados, LGPD.</li>
+          <li>Palestras em ACIAP, CDL, Sicomércio e contadores (funil de confiança).</li>
+          <li>Upsell: analisador → diagnóstico pago → retainer de governança/dados.</li>
+          <li><strong>Complemento Excel:</strong> “Comercial” + “Delivery” = pacotes com entrega mensal previsível (relatório + 1 ritual), não plantão.</li>
+        </ul>
+      </div>
+      <div style="background:#FFF1D6">
+        <h4><span class="tag warn">Ameaças</span> Mitigar</h4>
+        <ul>
+          <li>Guerra de preço com freelancers em site/dashboard simples.</li>
+          <li>Ciclo de venda lento e resistência cultural a dados/IA.</li>
+          <li>Orçamento PME vs expectativa de “consultoria grande”.</li>
+          <li>Burnout se R$&nbsp;5k/mês = “acesso ilimitado ao fundador”.</li>
+          <li><strong>Complemento:</strong> ameaça reputacional se o site vender marketing e a oferta real for eficiência/dados.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="site">
+    <h2>2. Plano — melhoria do site</h2>
+    <div class="note">
+      <strong>Objetivo:</strong> o 1º viewport e as páginas de serviço devem responder
+      “margem, operação, dados e conformidade para PME industrial/serviços do Sul Fluminense” —
+      não só “fazemos sites”.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Prioridade</th><th>Ação</th><th>Entrega</th><th>Prazo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag danger">P0</span></td>
+            <td>Unificar anos de experiência (site, LinkedIn, CV) e bio executiva</td>
+            <td>1 número oficial + bio de ~80 palavras</td>
+            <td>3 dias</td>
+          </tr>
+          <tr>
+            <td><span class="tag danger">P0</span></td>
+            <td>Hero / posicionamento: eficiência + dados + conformidade</td>
+            <td>Headline + 1 frase + CTA Diagnóstico / Analisador</td>
+            <td>1 semana</td>
+          </tr>
+          <tr>
+            <td><span class="tag danger">P0</span></td>
+            <td>Página ou seção “Sul Fluminense / Indústria &amp; Serviços”</td>
+            <td>3 dores + 5 serviços S1–S5 + prova Cargill</td>
+            <td>1–2 semanas</td>
+          </tr>
+          <tr>
+            <td><span class="tag warn">P1</span></td>
+            <td>Cases “problema → ação → resultado $” (mesmo anonimizados)</td>
+            <td>2 cases curtos no site</td>
+            <td>2 semanas</td>
+          </tr>
+          <tr>
+            <td><span class="tag warn">P1</span></td>
+            <td>CTA do Analisador → lead admin + oferta de diagnóstico pago</td>
+            <td>Fluxo pós-nota com WhatsApp/comercial</td>
+            <td>1 semana</td>
+          </tr>
+          <tr>
+            <td><span class="tag">P2</span></td>
+            <td>Página de oferta retainer (o que entra / não entra / horários)</td>
+            <td>1 página comercial transparente</td>
+            <td>após 1º piloto</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="empresas">
+    <h2>3. Plano — buscar mais empresas</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Pipeline (próximos 45 dias)</h3>
+        <p><strong>Meta:</strong> 100 leads validados · 25 abordagens/semana · 8–12 reuniões · 2–3 pilotos.</p>
+        <ol class="steps">
+          <li>Exportar CNPJ (porte Demais / Lucro Real) em VR, BM, Resende, Porto Real.</li>
+          <li>Priorizar Top 10 do HTML (AM Pneus, C&amp;G, Biosolvit, Valle Sul…).</li>
+          <li>Completar e-mail/telefone das 24 empresas “não confirmadas”.</li>
+          <li>2 palestras (ACIAP/CDL) + 1 parceria com escritório contábil.</li>
+          <li>Cadência LinkedIn + e-mail + visita; registrar no admin/consultas.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Filtros de quem vale abordar</h3>
+        <ul>
+          <li>Faturamento estimado R$&nbsp;5M–20M (fora multinacionais).</li>
+          <li>Dor mensurável: margem, turno, frota, glosa, LGPD.</li>
+          <li>Contato decisório (sócio, diretor, controller).</li>
+          <li>Proximidade presencial (VR/BM) para fechar confiança.</li>
+          <li>Afinidade: logística, indústria, saúde, distribuição.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Ondas de prospecção</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Onda</th><th>Quem</th><th>Oferta de entrada</th><th>Meta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Top 10 (contato parcial/confirmado)</td><td>Piloto 30 dias / diagnóstico LGPD</td><td>5 reuniões</td></tr>
+          <tr><td>2</td><td>Labs + hospital (bloco S4)</td><td>Analisador + relatório de adequação</td><td>3 reuniões</td></tr>
+          <tr><td>3</td><td>Metalmecânica / manutenção / pedreira</td><td>Painel de turno / overtime</td><td>4 reuniões</td></tr>
+          <tr><td>4</td><td>Contadores (parceiros)</td><td>Co-venda S1/S3</td><td>2 canais ativos</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="retainer">
+    <h2>4. Como vender ~R$&nbsp;5&nbsp;mil/mês sem ficar “on call”</h2>
+    <p>
+      R$&nbsp;5.000/mês é viável se for um <strong>retainer de capacidade</strong> (horas + entregáveis
+      fixos), não “assinatura de disponibilidade”. O cliente compra previsibilidade de resultado
+      operacional/financeiro — não acesso ilimitado a você.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>O que NÃO vender</h3>
+        <ul>
+          <li>WhatsApp 24h / “qualquer dúvida”</li>
+          <li>Plantão operacional</li>
+          <li>Projeto aberto sem backlog</li>
+          <li>Horas ilimitadas “conforme demanda”</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>O que vender</h3>
+        <ul>
+          <li>Pacote mensal com escopo fechado</li>
+          <li>1 ritual + 1 entregável + canal limitado</li>
+          <li>Horas pré-compradas (bank)</li>
+          <li>Excessos = proposta avulsa</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Âncora de preço</h3>
+        <ul>
+          <li>R$&nbsp;5.000 ÷ 10h = <strong>R$&nbsp;500/h</strong></li>
+          <li>Ou ÷ 8h = <strong>R$&nbsp;625/h</strong></li>
+          <li>Posiciona senioridade (não freelancer)</li>
+          <li>Piloto prévio de 4–6 semanas reduz risco</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Pacote recomendado — “Retainer Eficiência &amp; Dados”</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Definição prática</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Preço</td><td>R$&nbsp;4.800 a R$&nbsp;6.500 / mês (âncora R$&nbsp;5.000)</td></tr>
+          <tr><td>Horas inclusas</td><td>8 a 12 horas/mês (fixar um número no contrato)</td></tr>
+          <tr><td>Janela de atendimento</td><td>Seg–Qui, 09h–17h · resposta em até 1 dia útil</td></tr>
+          <tr><td>Canal</td><td>1 e-mail / 1 grupo WhatsApp (só 2 interlocutores do cliente)</td></tr>
+          <tr><td>Ritual</td><td>1 reunião mensal de 60–90 min (status + decisões) — agenda fixa</td></tr>
+          <tr><td>Entregável fixo</td><td>1 relatório/painel atualizado + lista de 3 ações priorizadas</td></tr>
+          <tr><td>Escopo típico</td><td>Escolher 1 trilha: S1 margem · S2 operação/turno · S3 integrações leves · S4 conformidade</td></tr>
+          <tr><td>Fora do escopo</td><td>Novo módulo/app, troca de ERP, suporte N1, design de site, plantão</td></tr>
+          <tr><td>Horas extras</td><td>Pré-aprovadas por e-mail · tabela (ex.: R$&nbsp;550–650/h) · fatura à parte</td></tr>
+          <tr><td>Contrato</td><td>Mensal com aviso 30 dias · horas não usadas não acumulam (ou máx. 4h)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Estrutura da semana (exemplo 10h/mês ≈ 2,5h/semana)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Bloco</th><th>Tempo</th><th>Atividade</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Semana 1</td><td>2,5h</td><td>Coleta/validação de dados + atualização do painel</td></tr>
+          <tr><td>Semana 2</td><td>2,5h</td><td>Análise de desvios + rascunho do relatório</td></tr>
+          <tr><td>Semana 3</td><td>2,5h</td><td>Reunião mensal + alinhamento de ações</td></tr>
+          <tr><td>Semana 4</td><td>2,5h</td><td>Ajustes, documentação e backlog do mês seguinte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quote">
+      “Vocês não compram minha agenda inteira — compram 10 horas/mês de senioridade em
+      dados/eficiência, com 1 ritual e 1 entregável mensal. O restante do tempo continua protegido
+      para outros clientes e entrega.”
+    </div>
+
+    <h3>Funil até o retainer (não vender R$&nbsp;5k no primeiro contato)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Etapa</th><th>Preço</th><th>O que entrega</th><th>Horas suas</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0. Isca</td>
+            <td>Grátis / Analisador</td>
+            <td>Nota de conformidade ou 30 min discovery</td>
+            <td>0,5–1h</td>
+          </tr>
+          <tr>
+            <td>1. Diagnóstico piloto</td>
+            <td>R$&nbsp;3.500–7.500 (fixa)</td>
+            <td>Relatório 30 dias + 3 recomendações + 1 painel MVP</td>
+            <td>12–20h em 3–4 sem.</td>
+          </tr>
+          <tr>
+            <td>2. Projeto de implantação</td>
+            <td>R$&nbsp;12k–35k</td>
+            <td>Painel/integração/processo em 4–6 semanas</td>
+            <td>fechado por escopo</td>
+          </tr>
+          <tr>
+            <td>3. Retainer mensal</td>
+            <td>R$&nbsp;5k (±)</td>
+            <td>Sustentação + evolução + 1 ritual</td>
+            <td>8–12h/mês</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="matriz">
+    <h2>5. Matriz problema (Excel/HTML) → oferta → cobrança</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Problema</th><th>Oferta</th><th>Entrada</th><th>Retainer mensal</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pressão de resultado / margem</td>
+            <td>S1 Painel de rentabilidade</td>
+            <td>Piloto 1 mês de dados</td>
+            <td>Atualização DRE/margem + 1 call</td>
+          </tr>
+          <tr>
+            <td>Turno / overtime / fábrica</td>
+            <td>S2 Inteligência operacional</td>
+            <td>8 sem. apontamentos</td>
+            <td>Painel + alertas (escopo fixo)</td>
+          </tr>
+          <tr>
+            <td>Planilhas paralelas</td>
+            <td>S1/S3 fonte única</td>
+            <td>Mapeamento de fontes</td>
+            <td>Governança de indicadores</td>
+          </tr>
+          <tr>
+            <td>Sistemas que não conversam</td>
+            <td>S3 Integração</td>
+            <td>Discovery técnico 1–2 sem.</td>
+            <td>Manutenção leve (horas bank)</td>
+          </tr>
+          <tr>
+            <td>LGPD / risco jurídico</td>
+            <td>S4 + Analisador</td>
+            <td>Diagnóstico site/redes</td>
+            <td>Revisão trimestral + checklist</td>
+          </tr>
+          <tr>
+            <td>Equipe travada / IA</td>
+            <td>S5 Data-Driven</td>
+            <td>Palestra 45–90 min</td>
+            <td>Workshop mensal 2h (dentro das horas)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="15dias">
+    <h2>6. Próximos 15 dias — checklist operacional</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Ação</th><th>Done quando</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Fechar bio + anos oficiais</td><td>Site / LinkedIn / CV iguais</td></tr>
+          <tr><td>2</td><td>Reescrever hero + CTA diagnóstico</td><td>Home alinhada a S1–S4</td></tr>
+          <tr><td>3</td><td>Lista Top 10 com e-mail/WhatsApp</td><td>Planilha de outreach pronta</td></tr>
+          <tr><td>4</td><td>One-pager do retainer 8–12h</td><td>PDF/página com in/out of scope</td></tr>
+          <tr><td>5</td><td>Script de 30 min discovery</td><td>3 perguntas de margem/turno/dados</td></tr>
+          <tr><td>6</td><td>Agendar 1 palestra ACIAP/CDL</td><td>Data marcada</td></tr>
+          <tr><td>7</td><td>Converter 1 lead do analisador</td><td>Proposta de diagnóstico enviada</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note ok" style="margin-top:1rem">
+      <strong>Próximo passo sugerido:</strong> implementar no site os itens P0 (hero + bio unificada +
+      seção Sul Fluminense) e fechar o one-pager do retainer antes da primeira proposta comercial
+      de R$&nbsp;5&nbsp;mil/mês.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Veltro Digital · Plano de ação comercial para uso interno ·
+  <a href="/">voltar ao site</a>
+</footer>
+
+</body>
+</html>

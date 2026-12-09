@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentação executiva — Veltro Digital · Volta Redonda e região</title>
+<style>
+  :root {
+    --primary: #1F3A5F;
+    --accent: #E8A33D;
+    --bg: #F4F6F9;
+    --card: #FFFFFF;
+    --text: #1E2A38;
+    --muted: #5B6B7D;
+    --border: #DDE3EA;
+    --ok: #2E7D5B;
+    --warn: #B26A00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 2.5rem 1.25rem 2rem;
+  }
+  header .container { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 .4rem; font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+  header p { margin: 0; opacity: .9; max-width: 780px; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 1rem;
+    max-width: 1120px;
+    display: flex;
+    gap: .25rem;
+    white-space: nowrap;
+  }
+  nav a {
+    display: block;
+    padding: .9rem .85rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .92rem;
+    border-bottom: 3px solid transparent;
+  }
+  nav a:hover { border-bottom-color: var(--accent); }
+  main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    scroll-margin-top: 60px;
+  }
+  h2 {
+    margin: 0 0 1rem;
+    color: var(--primary);
+    font-size: 1.35rem;
+    border-left: 5px solid var(--accent);
+    padding-left: .65rem;
+  }
+  h3 { color: var(--primary); font-size: 1.08rem; margin: 1.2rem 0 .5rem; }
+  .note.ok {
+    background: #E3F4EC;
+    border-color: #B7E0C8;
+    color: #1F5A3D;
+  }
+  .note {
+    background: #FFF8EC;
+    border: 1px solid #F3D9A4;
+    border-radius: 8px;
+    padding: .9rem 1rem;
+    font-size: .92rem;
+    color: #5a4300;
+    margin-bottom: 1rem;
+  }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .kpi {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 1rem;
+    border-top: 4px solid var(--accent);
+  }
+  .kpi strong { display: block; font-size: 1.5rem; color: var(--primary); }
+  .kpi span { font-size: .88rem; color: var(--muted); }
+  .swot { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .swot div { border-radius: 8px; padding: 1rem; background: var(--bg); }
+  .swot h4 { margin: 0 0 .5rem; color: var(--primary); }
+  .swot ul { margin: 0; padding-left: 1.1rem; font-size: .93rem; }
+  .swot li { margin-bottom: .35rem; }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem;
+    background: #fff;
+  }
+  .card h3 { margin-top: 0; }
+  .card dl { margin: 0; font-size: .93rem; }
+  .card dt { font-weight: 700; color: var(--primary); margin-top: .6rem; }
+  .card dd { margin: .15rem 0 0; }
+  .tag {
+    display: inline-block;
+    font-size: .75rem;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    background: #E6EEF7;
+    color: var(--primary);
+    font-weight: 700;
+    margin-right: .25rem;
+  }
+  .tag.ok { background: #E3F4EC; color: var(--ok); }
+  .tag.warn { background: #FFF1D6; color: var(--warn); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 760px; }
+  th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: .65rem .7rem;
+    position: sticky;
+    top: 0;
+  }
+  td { padding: .6rem .7rem; border-top: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFBFC; }
+  .quote {
+    border-left: 4px solid var(--accent);
+    padding: .85rem 1rem;
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 1rem 0;
+  }
+  .search {
+    width: 100%;
+    max-width: 380px;
+    padding: .6rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: .95rem;
+    margin-bottom: .9rem;
+    font-family: inherit;
+  }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: .6rem 0 .6rem 2.6rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: .6rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .prob-table td:first-child { font-weight: 700; color: var(--primary); white-space: nowrap; }
+  .slogan { font-style: italic; color: var(--muted); }
+  .criteria { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .criteria div { background: var(--bg); border-radius: 8px; padding: .9rem; }
+  .criteria strong { color: var(--primary); }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1rem; }
+  @media (max-width: 640px) {
+    section { padding: 1.1rem; }
+    nav a { padding: .8rem .6rem; font-size: .85rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Documentação executiva — Veltro Digital</h1>
+    <p>Volta Redonda, Barra Mansa, Resende e região (até 100 km). Estratégia, SWOT revisado com a planilha <em>Estrategia Veltro.xlsx</em>, plano de site, prospecção e oferta de retainer (~R$&nbsp;5&nbsp;mil/mês) com horas fechadas. Uso interno — Leandro E. M. Oliveira. Atualizado em 9 de dezembro de 2026.</p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#resumo">Resumo</a></li>
+    <li><a href="#analise">SWOT</a></li>
+    <li><a href="#excel">Excel</a></li>
+    <li><a href="#problemas">Problemas</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#site">Site</a></li>
+    <li><a href="#empresas">Empresas</a></li>
+    <li><a href="#prospeccao">Prospecção</a></li>
+    <li><a href="#retainer">Retainer R$&nbsp;5k</a></li>
+    <li><a href="#plano">90 dias</a></li>
+    <li><a href="#fontes">Fontes</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="resumo">
+    <h2>Resumo Executivo</h2>
+    <div class="grid">
+      <div class="kpi"><strong>28+ anos</strong><span>de carreira corporativa (Cargill)</span></div>
+      <div class="kpi"><strong>US$ 5M+</strong><span>em economia direta comprovada</span></div>
+      <div class="kpi"><strong>US$ 30M+</strong><span>em oportunidades identificadas</span></div>
+      <div class="kpi"><strong>5 serviços</strong><span>para PMEs de R$ 5M a R$ 20M</span></div>
+    </div>
+    <p style="margin-top:1rem">A Veltro Digital se diferencia pela combinação de <strong>senioridade em dados e finanças</strong> com <strong>execução prática</strong> (apps, sistemas, integrações e IA). O foco é dor de margem, operação e conformidade na região, com diagnóstico piloto antes de qualquer mensalidade.</p>
+    <div class="note ok" style="margin-top:1rem">
+      <strong>Decisão comercial:</strong> R$&nbsp;5&nbsp;mil por mês só entra como retainer de <strong>10 horas</strong> (faixa de 8 a 12), com uma reunião, um entregável e canal limitado. Quatro clientes nesse formato usam 40 horas no mês. O restante fica para projeto fechado e prospecção. Detalhe na seção Retainer.
+    </div>
+  </section>
+
+  <section id="analise">
+    <h2>1. Análise dos Materiais</h2>
+    <div class="note">
+      <strong>Transparência das fontes:</strong> a análise SWOT não existia nos anexos e foi construída a partir do currículo, do documento de entrevistas, da planilha e do site. Empresas privadas brasileiras não publicam faturamento em bases abertas; por isso, o faturamento de cada empresa é tratado como <em>estimativa</em>.
+    </div>
+    <div class="swot">
+      <div style="background:#E3F4EC">
+        <h4>Forças</h4>
+        <ul>
+          <li>Senioridade rara no mercado local: 28+ anos na Cargill e vivência executiva global.</li>
+          <li>Capacidade ponta a ponta: infraestrutura, ERP (SAP/JDE), dados/BI/IA, governança (LGPD) e entrega de apps.</li>
+          <li>Histórico comprovado de adoção, incluindo a reversão de resistência no caso Eggs (EUA).</li>
+          <li>Raízes em Volta Redonda (FOA) e base comercial em São Paulo.</li>
+          <li>Ferramenta de Conformidade Digital (LGPD, CFM, OAB) já presente no site.</li>
+          <li><strong>Complemento da planilha:</strong> vocabulário de fábrica, turno e overtime — a oferta fala a língua da operação, não só de marketing digital.</li>
+        </ul>
+      </div>
+      <div style="background:#FDECEC">
+        <h4>Fraquezas</h4>
+        <ul>
+          <li>Site comunica mais "agência de apps e sites" do que o peso executivo em Finanças, ERP e Dados.</li>
+          <li>Empresa recém-constituída (2026), ME, capital de R$ 1.000,00 e equipe enxuta.</li>
+          <li>Dois números verdadeiros que o site ainda junta num só “30+”: 30+ anos em tecnologia e 28+ como executivo em multinacional americana do agro. No site público o nome da empresa não entra. O LinkedIn exibe 14 anos e 5 meses no cargo atual.</li>
+          <li>Sede fiscal em São Paulo pode gerar percepção de distância ou de preço alto para PMEs locais.</li>
+          <li><strong>Complemento da planilha:</strong> o Excel ainda é rascunho (categorias soltas + 1 exemplo). Sem matriz problema → oferta → preço → horas, a consultoria vira plantão do fundador.</li>
+        </ul>
+      </div>
+      <div style="background:#E6EEF7">
+        <h4>Oportunidades</h4>
+        <ul>
+          <li>Cinturão industrial e de serviços do Sul Fluminense (Volta Redonda, Barra Mansa, Resende, Porto Real).</li>
+          <li>Dores concretas de PMEs: margem, horas extras, planilhas paralelas e relatórios manuais.</li>
+          <li>Demanda por IA prática e LGPD, com pouca confiança em consultorias genéricas.</li>
+          <li>Palestras e diagnósticos em associações (ACIAP, CDL, Sicomércio, CIESP/Firjan).</li>
+          <li><strong>Complemento da planilha:</strong> as caixas Comercial, Delivery e Gestão de Dados pedem pacote mensal com ritual e entregável — retainer, não disponibilidade aberta.</li>
+        </ul>
+      </div>
+      <div style="background:#FFF1D6">
+        <h4>Ameaças</h4>
+        <ul>
+          <li>Guerra de preços com freelancers e agências em sites, apps e dashboards simples.</li>
+          <li>Orçamento restrito de empresas de R$ 5M a R$ 20M frente a consultorias grandes.</li>
+          <li>Ciclo de venda lento e resistência interna de equipes e gestores.</li>
+          <li>Dependência do fundador em prospecção, entrega e suporte, sem pacotes padronizados.</li>
+          <li><strong>Complemento da planilha:</strong> vender “R$&nbsp;5&nbsp;mil de consultoria” sem teto de horas transforma Suporte e “trabalhar na fábrica” em agenda 100% ocupada. Segunda ameaça: o site vende site/app e a conversa vende eficiência — o cliente compara preço com freelancer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="excel">
+    <h2>1.1 O que a planilha realmente contém</h2>
+    <div class="note">
+      <strong>Leitura fiel do arquivo:</strong> <em>Estrategia Veltro.xlsx</em> (Sheet1, alterada em 9/12/2026) não é um plano. São 8 rótulos soltos no grid e uma única linha de exemplo. O HTML executivo já tinha ido além disso (6 problemas, S1–S5, 33 empresas). Esta seção registra o Excel como está e amarra cada rótulo a uma oferta vendável.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Célula</th><th>Texto no Excel</th><th>Como usar na oferta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A1</td><td>Suporte</td><td>Fora do retainer aberto. Vira canal limitado (1 dia útil, 2 interlocutores) ou hora extra pré-aprovada.</td></tr>
+          <tr><td>A2</td><td>Operação / Gestão</td><td>Trilha S1 (margem) ou S2 (turno). Um problema por contrato, não os dois ao mesmo tempo no piloto.</td></tr>
+          <tr><td>A3</td><td>Palestras</td><td>S5. Isca de funil (45–90 min em ACIAP/CDL), não o produto de R$&nbsp;5&nbsp;mil.</td></tr>
+          <tr><td>F6</td><td>Comercial</td><td>Empacota preço, horas e o que não entra. Sem isso, “consultoria” vira agenda.</td></tr>
+          <tr><td>A7</td><td>Turno (overtime)</td><td>Dor de entrada do S2: painel de horas extras, ociosidade e custo de turno.</td></tr>
+          <tr><td>A8</td><td>Trabalhar na fábrica</td><td>Presença pontual no diagnóstico (1–2 visitas). Não é plantão no chão de fábrica todo mês.</td></tr>
+          <tr><td>G1</td><td>Delivery</td><td>O entregável mensal do retainer: painel atualizado + 3 ações. Sem delivery, não há o que cobrar todo mês.</td></tr>
+          <tr><td>H1</td><td>Gestão de Dados / Analytics</td><td>Guarda-chuva de S1, S2 e S3. É o posicionamento do site, não um nono serviço.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Única linha preenchida (exemplo 1)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Coluna</th><th>Texto original</th><th>Versão para usar com cliente</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Problema</td>
+            <td>Pressão de resultado</td>
+            <td>Margem apertada e cobrança de resultado sem número confiável.</td>
+          </tr>
+          <tr>
+            <td>Como resolver</td>
+            <td>Vender mais / eficiência de custo / cenários fiscais melhor preparados</td>
+            <td>Rentabilidade por produto, cliente e centro de custo, com cenário de custo e caixa. Fiscal entra só como leitura dos números, não como contabilidade.</td>
+          </tr>
+          <tr>
+            <td>Slogan</td>
+            <td>Texto com erros de digitação no Excel (“analize”, “acessorando”, “reolvem”)</td>
+            <td>“Sou especializado em análise de dados. Ajudo a empresa a achar o gargalo e a sair com um plano de custo e de venda que cabe no mês.”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="problemas">
+    <h2>2. Problemas Mapeados (Planilha Estrategia Veltro)</h2>
+    <div class="table-wrap">
+      <table class="prob-table">
+        <thead>
+          <tr><th>#</th><th>Problema</th><th>Como resolver</th><th>Slogan de mercado</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ex. 1 (ref.)</td>
+            <td>Pressão de resultado e margens apertadas</td>
+            <td>Vender mais, eficiência de custo e cenários fiscais melhor preparados, com rentabilidade por produto, cliente e centro de custo</td>
+            <td class="slogan">"Sou especializado em análise de dados, assessorando empresas a identificar gargalos e criar planos reais que resolvem custo e eficiência de vendas."</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Descontrole de custos operacionais, horas extras e gargalos na fábrica/logística</td>
+            <td>Cruzar produção, turnos, manutenção e fretes em painéis diários de eficiência</td>
+            <td class="slogan">"Transformo dados da sua fábrica, frota e equipe em controle diário de custos."</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Excesso de planilhas manuais e números divergentes entre setores</td>
+            <td>Fonte única da verdade com indicadores padronizados e fechamento automatizado</td>
+            <td class="slogan">"Elimino o retrabalho de planilhas paralelas e entrego um único painel confiável."</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Sistemas que não se conversam (ERP, financeiro, vendas e operação)</td>
+            <td>Integrações e automações entre ERP, planilhas, CRM e sistemas internos</td>
+            <td class="slogan">"Conecto seus sistemas atuais sem trocar seu ERP."</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Risco jurídico e vazamento de dados (LGPD, Marco Civil, saúde e advocacia)</td>
+            <td>Diagnóstico de conformidade, classificação de dados sensíveis e controle de acessos</td>
+            <td class="slogan">"Organizo seus dados dentro da LGPD e das normas do seu setor."</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Equipe travada e baixa adesão a dados e IA na rotina</td>
+            <td>Palestras executivas, capacitação prática em self-service analytics e pilotos com dados reais</td>
+            <td class="slogan">"Capacito seu time com dados reais do seu negócio para decisões com IA."</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <h2>3. Portfólio de 5 Serviços</h2>
+    <div class="grid">
+
+      <div class="card">
+        <h3>S1 — Painel de Rentabilidade & Controle Financeiro</h3>
+        <dl>
+          <dt>Problema</dt><dd>Pressão de margem, falta de clareza sobre lucro real e fechamento lento.</dd>
+          <dt>Cliente ideal</dt><dd>Distribuidoras, atacadistas, varejo e indústrias de R$ 5M a R$ 20M, multi-filiais.</dd>
+          <dt>Entregáveis</dt><dd>DRE gerencial, margem por cliente/linha, fluxo de caixa e dashboard automatizado.</dd>
+          <dt>Diferencial</dt><dd>Global Product Owner de Finance Data & Analytics na Cargill (US$ 5M+ em economia).</dd>
+          <dt>Abordagem</dt><dd>Análise piloto com 1 mês de dados reais em reunião de 30 minutos.</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>S2 — Inteligência Operacional e Controle de Turnos</h3>
+        <dl>
+          <dt>Problema</dt><dd>Horas extras improdutivas, gargalos de produção e baixa previsibilidade de entrega.</dd>
+          <dt>Cliente ideal</dt><dd>Metalmecânica, manutenção industrial, transportadoras, pedreiras e construtoras.</dd>
+          <dt>Entregáveis</dt><dd>Painel diário de produtividade, alertas de desvio de turno e SLA de entrega.</dd>
+          <dt>Diferencial</dt><dd>Histórico em BI de logística na Cargill e raízes na região industrial.</dd>
+          <dt>Abordagem</dt><dd>Piloto com 8 semanas de apontamentos de turno e ordens de serviço.</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>S3 — Integração de Sistemas e Automação</h3>
+        <dl>
+          <dt>Problema</dt><dd>Sistemas isolados e retrabalho de digitação entre áreas.</dd>
+          <dt>Cliente ideal</dt><dd>Empresas de R$ 5M a R$ 20M que já têm ERP e não querem trocá-lo agora.</dd>
+          <dt>Entregáveis</dt><dd>Integrações via API e ETL, automação de conciliações e alertas para gestores.</dd>
+          <dt>Diferencial</dt><dd>Mais de duas décadas integrando ERPs (JDE, SAP), Tibco e cloud.</dd>
+          <dt>Abordagem</dt><dd>"Conectamos os sistemas que você já paga hoje."</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>S4 — Governança de Dados, LGPD & IA Corporativa</h3>
+        <dl>
+          <dt>Problema</dt><dd>Exposição jurídica no tratamento de dados e receio de usar IA com segurança.</dd>
+          <dt>Cliente ideal</dt><dd>Clínicas, laboratórios, escritórios de advocacia e fornecedores B2B exigidos por grandes contratantes.</dd>
+          <dt>Entregáveis</dt><dd>Diagnóstico com o Analisador de Conformidade, mapa de dados sensíveis e plano de adequação.</dd>
+          <dt>Diferencial</dt><dd>Governança e LGPD na Cargill, IA de comentários executivos e ferramenta própria na Veltro.</dd>
+          <dt>Abordagem</dt><dd>Começar pelo diagnóstico dos canais e acessos antes de aplicar IA.</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>S5 — Programa "Data-Driven na Prática"</h3>
+        <dl>
+          <dt>Problema</dt><dd>Resistência cultural e ferramentas subutilizadas (Excel, Power BI, IA).</dd>
+          <dt>Cliente ideal</dt><dd>Médias empresas familiares, associações comerciais e diretorias em transição.</dd>
+          <dt>Entregáveis</dt><dd>Palestra de 60 a 90 min e workshop hands-on de 4 a 8 horas com protótipos internos.</dd>
+          <dt>Diferencial</dt><dd>Criador do Go Digital Day (350+ líderes) e do DataViz Challenge (1.000+ treinados).</dd>
+          <dt>Abordagem</dt><dd>Palestra gratuita de 45 min em ACIAP, CDL ou Sicomércio.</dd>
+        </dl>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="site">
+    <h2>Plano — melhoria do site</h2>
+    <div class="note">
+      <strong>O que mudar:</strong> o primeiro viewport e as páginas de serviço precisam responder “margem, operação, dados e conformidade para PME industrial e de serviços do Sul Fluminense”. Hoje o site ainda abre como agência de sites e apps. Enquanto isso continuar, a oferta de R$&nbsp;5&nbsp;mil/mês compete com freelancer de landing page.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Prioridade</th><th>Ação</th><th>Entrega</th><th>Prazo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag danger">P0</span></td>
+            <td>O destaque da home é o tipo de entrega: soluções de TI diversas, no papel de gestor, inovador e especialista, para vários negócios e sistemas, com dados e IA resolvendo o problema da empresa. 30+ e 28+ ficam no fim da bio, sem nome de empresa.</td>
+            <td>Hero, selo e bio com a mesma frase nos dois idiomas</td>
+            <td>3 dias</td>
+          </tr>
+          <tr>
+            <td><span class="tag danger">P0</span></td>
+            <td>Hero: eficiência, dados e conformidade. CTA principal para diagnóstico de 30 minutos ou para o analisador.</td>
+            <td>Headline, uma frase e dois botões</td>
+            <td>1 semana</td>
+          </tr>
+          <tr>
+            <td><span class="tag danger">P0</span></td>
+            <td>Seção ou página “Sul Fluminense”: três dores (margem, turno, sistemas isolados), serviços S1–S5 e a prova de economia (US$&nbsp;5M+), sem citar o nome da multinacional.</td>
+            <td>Uma página regional</td>
+            <td>1–2 semanas</td>
+          </tr>
+          <tr>
+            <td><span class="tag warn">P1</span></td>
+            <td>Dois cases curtos no formato problema → ação → resultado em dinheiro, mesmo anonimizados.</td>
+            <td>Dois blocos na home</td>
+            <td>2 semanas</td>
+          </tr>
+          <tr>
+            <td><span class="tag warn">P1</span></td>
+            <td>Depois da nota do analisador, oferecer diagnóstico pago (S4) em vez de só o WhatsApp genérico.</td>
+            <td>Fluxo pós-nota</td>
+            <td>1 semana</td>
+          </tr>
+          <tr>
+            <td><span class="tag">P2</span></td>
+            <td>Página do retainer: o que entra, o que não entra, horas e horário. Publicar depois do primeiro piloto, para não prometer capacidade antes de ter o ritual testado.</td>
+            <td>Uma página comercial</td>
+            <td>após o 1º piloto</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Avaliação deste plano</h3>
+    <p>O diagnóstico está certo. A home abre com “Soluções tecnológicas para seu negócio”, o botão principal é “Solicitar Consultoria Gratuita” e o número em destaque é “30+ anos”. Conformidade e analisador já existem, abaixo de “quem somos” e dos cases. Esse conjunto faz o visitante comparar a Veltro com quem vende site e app.</p>
+    <p>A ordem das prioridades está pesada demais. Três P0 em paralelo (bio, hero e uma página Sul Fluminense com S1–S5) em duas semanas cria outra vitrine genérica. Página regional antes de um nome local ou de uma palestra marcada parece landing de cidade sem prova. Publicar os cinco serviços com o mesmo peso repete o problema de “fazemos tudo”. Os cases em dinheiro dependem da prova Cargill (US$&nbsp;5M+); dois cases locais sem autorização do cliente são risco de reputação.</p>
+
+    <h3>Plano sugerido</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Onda</th><th>O que entra</th><th>O que fica para depois</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag danger">A · 5 dias</span><br>só texto da home</td>
+            <td>Reescrever o hero em torno da entrega: gestor, inovador e especialista que resolve problemas de empresas com dados, IA e sistemas em vários negócios. Trocar “consultoria gratuita” por “diagnóstico de 30 min”. Os anos (30+ / 28+ executivo, sem marca) saem do centro e vão para o fim da bio.</td>
+            <td>Página nova, inglês, Granja, MarmoCloud, Livia e as páginas de segmento.</td>
+          </tr>
+          <tr>
+            <td><span class="tag warn">B · 7 dias</span><br>home + analisador</td>
+            <td>Faixa com três dores (margem, turno, sistemas que não se falam) e três ofertas: S1, S2 e S4. S3 e S5 ficam como linha de apoio. Um bloco de resultado (US$&nbsp;5M+ em economia), sem nome de empresa. No resultado do analisador, um convite ao diagnóstico de 30 dias.</td>
+            <td>Cinco cards iguais de S1–S5. Página “Sul Fluminense”.</td>
+          </tr>
+          <tr>
+            <td><span class="tag">C · após o 1º piloto</span></td>
+            <td>Página regional quando houver palestra marcada ou um nome local autorizado. Página do retainer (10 h, o que entra e o que fica de fora) depois que o ritual tiver sido executado uma vez.</td>
+            <td>Prometer mensalidade de R$&nbsp;5&nbsp;mil no site antes disso.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Impacto</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Mudança</th><th>Efeito prático</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hero + fim da consultoria grátis</td>
+            <td>Menos pedido de orçamento de site. A conversa começa em diagnóstico (R$&nbsp;3,5 a 7,5&nbsp;mil), que é a porta do retainer. O volume de contatos deve cair; a qualidade sobe.</td>
+          </tr>
+          <tr>
+            <td>Hero sobre solução de problema com dados, IA e gestão</td>
+            <td>O cliente reconhece alguém que já entregou solução dentro de empresas, em vários negócios e sistemas. Anos de carreira deixam de ser o anúncio e passam a sustentar a bio.</td>
+          </tr>
+          <tr>
+            <td>Três ofertas, não cinco</td>
+            <td>O dono de indústria reconhece margem, turno ou LGPD. S3 e S5 continuam disponíveis na conversa, sem competir por atenção na home.</td>
+          </tr>
+          <tr>
+            <td>CTA no resultado do analisador</td>
+            <td>Maior efeito mensurável: o fluxo já existe. Um convite a cada nota pronta é o caminho até o diagnóstico pago. Uma proposta a cada 20 análises já paga a onda B.</td>
+          </tr>
+          <tr>
+            <td>Página Sul Fluminense agora</td>
+            <td>Efeito baixo até existir prova local. Pode reduzir credibilidade se a página listar a região e nenhum cliente dali.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note ok">
+      <strong>Critério de sucesso da onda A+B:</strong> em 30 dias, a maioria dos contatos novos pede diagnóstico, nota de conformidade ou painel — e o pedido de “quanto custa um site” deixa de ser o assunto principal.
+    </div>
+  </section>
+
+  <section id="empresas">
+    <h2>4. Empresas Mapeadas (33 verificadas)</h2>
+    <div class="note">
+      <strong>Legenda:</strong> <span class="tag ok">Confirmado</span> consta na base pública consultada (contato e atividade). <span class="tag warn">Estimativa</span> faturamento não publicado; inferido pelo porte RFB ou regime tributário. <span class="tag">Não confirmado</span> faturamento e contato não disponíveis na fonte. Para chegar a 100+ empresas, use os filtros da seção 5.
+    </div>
+    <input type="search" id="busca" class="search" placeholder="Buscar por empresa, cidade ou setor..." aria-label="Buscar empresa">
+    <div class="table-wrap">
+      <table id="tabela">
+        <thead>
+          <tr>
+            <th>#</th><th>Empresa</th><th>Cidade</th><th>Setor</th><th>Contato público</th><th>Faturamento</th><th>Serviço sugerido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>AM Pneus Distribuidora de Barra Mansa</strong> (matriz, 13 filiais)</td><td>Volta Redonda</td><td>Atacado de pneumáticos</td><td>Tel. (24) 3323-… (parcial)</td><td><span class="tag warn">Estimativa</span> Porte Demais</td><td>S1: consolidação de margem e estoque</td></tr>
+          <tr><td>2</td><td><strong>C &amp; G Materiais de Construção</strong></td><td>Barra Mansa</td><td>Varejo de materiais de construção</td><td>fat.aterrado@corretanet.com.br</td><td><span class="tag warn">Estimativa</span> Porte Demais</td><td>S1: giro de SKU e margem</td></tr>
+          <tr><td>3</td><td><strong>Crono Lógica Telefonia Avançada (filial)</strong></td><td>Barra Mansa</td><td>Comércio de telefonia</td><td>(21) 2501-5070 · cornologica@cronologica.com</td><td><span class="tag warn">Estimativa</span> Porte Demais</td><td>S3: integração PDV, operadoras e financeiro</td></tr>
+          <tr><td>4</td><td><strong>Biosolvit Soluções em Biotecnologia S/A</strong></td><td>Barra Mansa</td><td>Biotecnologia</td><td>(24) 3348-0700 · administrativo@biosolvit.com</td><td><span class="tag warn">Estimativa</span> Lucro Real</td><td>S1/S2: custos fabris e P&amp;D</td></tr>
+          <tr><td>5</td><td><strong>Valle Sul Pavimentação e Mineração S/A</strong></td><td>Barra Mansa</td><td>Mineração e pavimentação</td><td>(24) 3365-1441 · vivianevicensi@terra.com.br</td><td><span class="tag warn">Estimativa</span> Lucro Real</td><td>S2: frota, horas-máquina e obras</td></tr>
+          <tr><td>6</td><td><strong>Posto Sol da Dutra Ltda.</strong></td><td>Barra Mansa</td><td>Combustíveis e conveniência</td><td>(24) 3353-4552 · contato@redeola.com.br</td><td><span class="tag warn">Estimativa</span> Lucro Real</td><td>S1: margem diária e caixa</td></tr>
+          <tr><td>7</td><td><strong>Raitz Resende Ltda</strong></td><td>Resende</td><td>Galvanização</td><td>(21) 3828-0405 · bruna@galvanizcaoraitz.com.br</td><td><span class="tag warn">Estimativa</span> Lucro Real</td><td>S2: linha de produção e refugo</td></tr>
+          <tr><td>8</td><td><strong>Mileto Tech Motors</strong></td><td>Resende</td><td>Mobilidade elétrica</td><td>(11) 97331-9127 · rogeriojr@mileto.one</td><td><span class="tag warn">Estimativa</span> Lucro Real</td><td>S3: telemetria, faturamento e contratos</td></tr>
+          <tr><td>9</td><td><strong>Águas das Agulhas Negras S.A.</strong></td><td>Resende</td><td>Saneamento</td><td>(21) 2729-9200 · adriana.amendola@aguasdasagulhasnegras.com.br</td><td><span class="tag warn">Estimativa</span> Lucro Real</td><td>S4 e S1: dados cadastrais e indicadores</td></tr>
+          <tr><td>10</td><td>Incoflandres Indústria e Comércio de Flandres</td><td>Volta Redonda</td><td>Indústria de flandres</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: custo de matéria-prima e estoque</td></tr>
+          <tr><td>11</td><td>Transporte Excelsior Ltda</td><td>Volta Redonda</td><td>Transporte de cargas</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: frete, ociosidade e jornada</td></tr>
+          <tr><td>12</td><td>Viação Elite Ltda</td><td>Volta Redonda</td><td>Transporte de passageiros</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: escalas, overtime e diesel</td></tr>
+          <tr><td>13</td><td>Viação Agulhas Negras Ltda</td><td>Volta Redonda</td><td>Transporte rodoviário</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: custo por km e escalas</td></tr>
+          <tr><td>14</td><td>Almeida e Filho Terraplenagens Ltda</td><td>Volta Redonda</td><td>Terraplenagem</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S1/S2: rentabilidade por obra</td></tr>
+          <tr><td>15</td><td>Pedreira Volta Redonda Ltda.</td><td>Volta Redonda</td><td>Extração de pedra</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: volume, expedição e turnos</td></tr>
+          <tr><td>16</td><td>Hospital Jardim Amália Ltda</td><td>Volta Redonda</td><td>Saúde hospitalar</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S4 (LGPD) e S1 (glosas)</td></tr>
+          <tr><td>17</td><td>Labes Laboratório Especializado Ltda</td><td>Volta Redonda</td><td>Análises clínicas</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S4 (LGPD/CFM) e S3</td></tr>
+          <tr><td>18</td><td>Laboratórios Reunidos Dr. Tullio Rezende Ltda</td><td>Volta Redonda</td><td>Análises clínicas</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S4 (LGPD/CFM) e S1</td></tr>
+          <tr><td>19</td><td>Laboratório Médico Diagnolab Volta Redonda Ltda</td><td>Volta Redonda</td><td>Análises clínicas</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S4 (LGPD/CFM) e S3</td></tr>
+          <tr><td>20</td><td>Café Farão Ltda</td><td>Volta Redonda</td><td>Torrefação e comércio de café</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S1: custo de grão, rota e margem</td></tr>
+          <tr><td>21</td><td>Certa Material Elétrico Ltda</td><td>Volta Redonda</td><td>Materiais elétricos</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S1: estoque parado e curva ABC</td></tr>
+          <tr><td>22</td><td>Eletro Mecânica Rodrigues Ltda</td><td>Volta Redonda</td><td>Serviços eletromecânicos</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: rentabilidade por OS</td></tr>
+          <tr><td>23</td><td>Prensa Volta Redonda Ltda</td><td>Volta Redonda</td><td>Serviços metalúrgicos</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: perdas e produtividade</td></tr>
+          <tr><td>24</td><td>M F Oliveira Borrachas Ltda</td><td>Volta Redonda</td><td>Borrachas e suprimentos</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S1: carteira B2B e giro</td></tr>
+          <tr><td>25</td><td>Hidro Elétrica Volta Redonda Ltda</td><td>Volta Redonda</td><td>Materiais hidráulicos e elétricos</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S3 ou S1: cotações e margem</td></tr>
+          <tr><td>26</td><td>Sermam Serviços Contábeis Ltda</td><td>Volta Redonda</td><td>Contabilidade</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S3 e parceria B2B</td></tr>
+          <tr><td>27</td><td>Mecsteel Indústria Mecânica Ltda</td><td>Barra Mansa</td><td>Indústria mecânica</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: horas-máquina e custo por peça</td></tr>
+          <tr><td>28</td><td>ALC Manutenção Industrial Ltda</td><td>Barra Mansa</td><td>Manutenção industrial</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: overtime e margem por contrato</td></tr>
+          <tr><td>29</td><td>Prosifer Comércio de Ferro e Aço Ltda</td><td>Barra Mansa</td><td>Comércio de aço</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S1: margem e giro</td></tr>
+          <tr><td>30</td><td>Plasbarra Indústria e Comércio de Plásticos Ltda</td><td>Barra Mansa</td><td>Indústria de plásticos</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: refugo e custo por lote</td></tr>
+          <tr><td>31</td><td>Brasilplan Construtora e Terraplenagem Ltda</td><td>Barra Mansa</td><td>Construção pesada</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S1 e S2: orçado x realizado por obra</td></tr>
+          <tr><td>32</td><td>Lunacarga Comércio e Transportes Ltda</td><td>Barra Mansa</td><td>Transporte de cargas</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S2: rentabilidade por rota</td></tr>
+          <tr><td>33</td><td>Semart BM Serviços Médicos do Trabalho Ltda</td><td>Barra Mansa</td><td>Saúde ocupacional</td><td>Não disponível</td><td><span class="tag">Não confirmado</span></td><td>S4 (LGPD/CFM) e S3 (eSocial)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.88rem;color:var(--muted);margin-top:.8rem">Excluídas por porte acima da faixa de R$ 20M: Saint-Gobain Canalização, MMSA, Nissan do Brasil, Tachi-S, Yorozu e Mag Aliança.</p>
+  </section>
+
+  <section id="priorizacao">
+    <h2>5. Critérios de Priorização</h2>
+    <div class="criteria">
+      <div><strong>Dor de margem/operação (35%)</strong><br>Indústria, distribuição, transporte e saúde têm dores mensuráveis.</div>
+      <div><strong>Proximidade (25%)</strong><br>Empresas de Volta Redonda e Barra Mansa permitem reunião presencial.</div>
+      <div><strong>Porte e contato (20%)</strong><br>Porte Demais ou Lucro Real, com e-mail ou telefone identificados.</div>
+      <div><strong>Afinidade (20%)</strong><br>Logística, alimentos, indústria/ERP e saúde (LGPD/CFM).</div>
+    </div>
+    <h3>Top 10 para abordagem imediata</h3>
+    <ol class="steps">
+      <li><strong>AM Pneus</strong> (VR): 13 filiais, consolidação de estoque (S1).</li>
+      <li><strong>C &amp; G Materiais de Construção</strong> (BM): rede regional (S1).</li>
+      <li><strong>Biosolvit S/A</strong> (BM): Lucro Real, contato confirmado (S1/S2).</li>
+      <li><strong>Valle Sul</strong> (BM): frota e obras (S2).</li>
+      <li><strong>Posto Sol da Dutra</strong> (BM): margem diária (S1).</li>
+      <li><strong>Hospital Jardim Amália</strong> (VR): LGPD e glosas (S4/S1).</li>
+      <li><strong>Labes, Diagnolab e Labs. Dr. Tullio Rezende</strong> (VR): abordagem em bloco (S4).</li>
+      <li><strong>Raitz Resende</strong>: linha de produção (S2).</li>
+      <li><strong>ALC Manutenção / Mecsteel</strong> (BM): overtime e margem (S2).</li>
+      <li><strong>Café Farão</strong> (VR): custo de grão e margem (S1).</li>
+    </ol>
+  </section>
+
+  <section id="prospeccao">
+    <h2>Plano — buscar mais empresas</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Meta dos próximos 45 dias</h3>
+        <p><strong>100 leads</strong> com CNPJ na faixa · <strong>25 abordagens por semana</strong> · <strong>8 a 12 reuniões</strong> · <strong>2 a 3 pilotos</strong>.</p>
+        <ol class="steps">
+          <li>Exportar CNPJ porte Demais ou Lucro Real em Volta Redonda, Barra Mansa, Resende e Porto Real. Cortar multinacional e grupo acima de R$&nbsp;20M (já excluídos Saint-Gobain, MMSA, Nissan, Tachi-S, Yorozu e Mag Aliança).</li>
+          <li>Abordar primeiro o Top 10 desta página. Nove já têm telefone ou e-mail; Hospital Jardim Amália entra pelo bloco de saúde.</li>
+          <li>Completar contato das 24 linhas marcadas “Não confirmado” (da 10 à 33) antes de mandar mensagem em massa.</li>
+          <li>Duas palestras (ACIAP ou CDL) e uma parceria com escritório contábil. Sermam já está na lista como possível canal S3.</li>
+          <li>Cadência: LinkedIn, e-mail e visita. Registrar cada conta. Quem não tem dor de margem, turno, frota, glosa ou LGPD sai da semana.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Quem vale a hora de abordagem</h3>
+        <ul>
+          <li>Faturamento estimado entre R$&nbsp;5M e R$&nbsp;20M.</li>
+          <li>Dor que vira número: margem, overtime, rota, glosa ou dado sensível.</li>
+          <li>Interlocutor é sócio, diretor ou controller — não só o marketing.</li>
+          <li>Dá para reunir presencialmente em VR ou Barra Mansa nas primeiras contas.</li>
+          <li>Afinidade já mapeada: distribuição, indústria, transporte, saúde.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Ondas</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Onda</th><th>Quem</th><th>Oferta de entrada</th><th>Meta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Top 10 com contato parcial ou confirmado</td><td>Reunião de 30 min ou piloto de 30 dias</td><td>5 reuniões</td></tr>
+          <tr><td>2</td><td>Hospital Jardim Amália, Labes, Tullio Rezende, Diagnolab, Semart</td><td>Analisador + relatório de adequação (S4)</td><td>3 reuniões</td></tr>
+          <tr><td>3</td><td>Mecsteel, ALC, Plasbarra, pedreira, viações, Excelsior, Lunacarga</td><td>Painel de turno e overtime (S2)</td><td>4 reuniões</td></tr>
+          <tr><td>4</td><td>Contadores (Sermam e um segundo escritório)</td><td>Co-venda de S1 e S3</td><td>2 canais ativos</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="retainer">
+    <h2>Como vender cerca de R$&nbsp;5&nbsp;mil por mês</h2>
+    <p>O valor sugerido cabe se for um <strong>retainer de capacidade</strong>: horas e entregáveis fixos no contrato. O cliente compra previsibilidade de margem, turno ou conformidade. Não compra acesso ilimitado a você. A frase para a proposta:</p>
+    <div class="quote">Vocês compram 10 horas por mês de senioridade, com ritual e entregável. Não compram a minha agenda inteira.</div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Não vender</h3>
+        <ul>
+          <li>WhatsApp o dia todo ou “qualquer dúvida”</li>
+          <li>Plantão na fábrica (“trabalhar na fábrica” do Excel)</li>
+          <li>Projeto aberto sem backlog</li>
+          <li>Horas “conforme a demanda”</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Vender</h3>
+        <ul>
+          <li>Um pacote com escopo fechado e uma trilha (S1, S2, S3 ou S4)</li>
+          <li>Uma reunião mensal e um entregável</li>
+          <li>Banco de horas pré-comprado</li>
+          <li>Excesso vira proposta à parte, por escrito</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Âncora e capacidade</h3>
+        <ul>
+          <li>R$&nbsp;5.000 ÷ 10 h = <strong>R$&nbsp;500/h</strong></li>
+          <li>R$&nbsp;5.000 ÷ 8 h = <strong>R$&nbsp;625/h</strong></li>
+          <li>Quatro retainers de 10 h = 40 h/mês</li>
+          <li>O resto do mês fica para projeto fechado e prospecção</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Pacote — Retainer Eficiência e Dados</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>No contrato</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Preço</td><td>R$&nbsp;4.800 a R$&nbsp;6.500 por mês. Âncora de conversa: R$&nbsp;5.000.</td></tr>
+          <tr><td>Horas inclusas</td><td>Fixar um número: 8, 10 ou 12 horas por mês. Recomendação de partida: <strong>10 horas</strong>.</td></tr>
+          <tr><td>Janela</td><td>Segunda a quinta, 9h às 17h. Resposta em até 1 dia útil. Sexta fica para entrega, não para chamado novo.</td></tr>
+          <tr><td>Canal</td><td>Um e-mail ou um grupo, com no máximo dois interlocutores do cliente.</td></tr>
+          <tr><td>Ritual</td><td>Uma reunião de 60 a 90 minutos, dia fixo no mês. Conta dentro das 10 horas.</td></tr>
+          <tr><td>Entregável</td><td>Painel ou relatório atualizado e lista de três ações para o mês seguinte.</td></tr>
+          <tr><td>Escopo</td><td>Uma trilha: S1 margem, S2 turno, S3 integração leve ou S4 conformidade. Trocar de trilha é aditivo.</td></tr>
+          <tr><td>Fora</td><td>App novo, troca de ERP, suporte N1, site, desenho gráfico e presença contínua na fábrica.</td></tr>
+          <tr><td>Hora extra</td><td>Só com “sim” por e-mail antes de executar. Tabela sugerida R$&nbsp;550 a R$&nbsp;650/h, fatura separada.</td></tr>
+          <tr><td>Saldo</td><td>Hora não usada não acumula, ou acumula no máximo 4 horas para o mês seguinte. Evita dívida de agenda.</td></tr>
+          <tr><td>Saída</td><td>Mensal, com aviso de 30 dias.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Como as 10 horas cabem no mês</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Bloco</th><th>Tempo</th><th>O que acontece</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Semana 1</td><td>2,5 h</td><td>Coleta e validação dos números. Atualização do painel.</td></tr>
+          <tr><td>Semana 2</td><td>2,5 h</td><td>Desvios (margem, overtime ou glosa) e rascunho do relatório.</td></tr>
+          <tr><td>Semana 3</td><td>2,5 h</td><td>Reunião mensal e escolha das três ações.</td></tr>
+          <tr><td>Semana 4</td><td>2,5 h</td><td>Ajuste, registro do que ficou de fora e backlog do mês que vem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Chamado fora desse bloco espera o próximo dia útil e, se estourar as 10 horas, espera aprovação da hora extra. Isso é o que impede o retainer de virar disponibilidade integral.</p>
+
+    <h3>Funil — o R$&nbsp;5&nbsp;mil não é o primeiro sim</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Etapa</th><th>Preço</th><th>Entrega</th><th>Suas horas</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0. Isca</td>
+            <td>Analisador ou palestra de 45 min</td>
+            <td>Nota de conformidade ou conversa de descoberta</td>
+            <td>0,5 a 1 h</td>
+          </tr>
+          <tr>
+            <td>1. Diagnóstico</td>
+            <td>R$&nbsp;3.500 a R$&nbsp;7.500, preço fechado</td>
+            <td>Relatório de 30 dias, três recomendações e um painel mínimo</td>
+            <td>12 a 20 h em 3 a 4 semanas</td>
+          </tr>
+          <tr>
+            <td>2. Implantação</td>
+            <td>R$&nbsp;12 mil a R$&nbsp;35 mil</td>
+            <td>Painel, integração ou rotina em 4 a 6 semanas</td>
+            <td>Escopo fechado, não hora aberta</td>
+          </tr>
+          <tr>
+            <td>3. Retainer</td>
+            <td>Cerca de R$&nbsp;5 mil/mês</td>
+            <td>Sustentação da trilha escolhida, com ritual e entregável</td>
+            <td>8 a 12 h/mês</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Problema do Excel → o que cobrar</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Problema</th><th>Oferta</th><th>Entrada</th><th>O que o mês de R$&nbsp;5&nbsp;mil entrega</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pressão de resultado / margem</td>
+            <td>S1 Painel de rentabilidade</td>
+            <td>Piloto com 1 mês de dados</td>
+            <td>DRE gerencial atualizado e uma call de decisão</td>
+          </tr>
+          <tr>
+            <td>Turno / overtime / fábrica</td>
+            <td>S2 Inteligência operacional</td>
+            <td>8 semanas de apontamento</td>
+            <td>Painel de desvio e três ações de custo de turno</td>
+          </tr>
+          <tr>
+            <td>Planilhas paralelas</td>
+            <td>S1 ou S3, fonte única</td>
+            <td>Mapa das planilhas que mandam hoje</td>
+            <td>Fechamento no mesmo número, todo mês</td>
+          </tr>
+          <tr>
+            <td>Sistemas que não se falam</td>
+            <td>S3 Integração</td>
+            <td>Discovery de 1 a 2 semanas</td>
+            <td>Manutenção leve dentro do banco de horas</td>
+          </tr>
+          <tr>
+            <td>LGPD e risco jurídico</td>
+            <td>S4 e o analisador</td>
+            <td>Diagnóstico de site e redes</td>
+            <td>Revisão do checklist no mês; visita jurídica fica fora</td>
+          </tr>
+          <tr>
+            <td>Time travado / IA</td>
+            <td>S5</td>
+            <td>Palestra de 45 a 90 min</td>
+            <td>Um workshop de 2 h dentro das horas do retainer, se a trilha for essa</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="plano">
+    <h2>6. Plano de Ação — 90 Dias</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Dias 1 a 15 — Casa em ordem</h3>
+        <ul class="steps">
+          <li>Revisar o site com uma página de eficiência industrial, financeira e de dados para o Sul Fluminense.</li>
+          <li>Unificar os anos de experiência entre site, CV e LinkedIn.</li>
+          <li>Exportar 100+ leads com os filtros da base CNPJ e validar contatos.</li>
+          <li>Preparar o diagnóstico piloto de 30 dias e o relatório de conformidade.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dias 16 a 45 — Prospecção ativa</h3>
+        <ul class="steps">
+          <li>Cadência semanal de 25 contas (Onda 1 e Onda 2), com LinkedIn, e-mail e visita local.</li>
+          <li>Palestras de 45 min em ACIAP-VR, ACIAP-BM, Sicomércio, CDL e escritórios contábeis.</li>
+          <li>Cada palestra deve gerar de 5 a 10 reuniões qualificadas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dias 46 a 90 — Conversão e casos</h3>
+        <ul class="steps">
+          <li>Converter os 2 a 3 primeiros pilotos em projetos de 4 a 6 semanas.</li>
+          <li>Transformar o primeiro resultado em estudo de caso, com autorização do cliente.</li>
+          <li>Estruturar sustentação mensal somente após a entrega inicial, no formato do retainer de 8 a 12 horas.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Checklist dos primeiros 15 dias</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Ação</th><th>Pronto quando</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Fechar a bio e o número oficial de anos</td><td>Site, LinkedIn e CV dizem a mesma coisa</td></tr>
+          <tr><td>2</td><td>Reescrever o hero e o CTA de diagnóstico</td><td>A home fala de S1 a S4, não só de site</td></tr>
+          <tr><td>3</td><td>Top 10 com e-mail ou WhatsApp</td><td>Planilha de abordagem pronta</td></tr>
+          <tr><td>4</td><td>One-pager do retainer de 10 horas</td><td>Uma página com o que entra e o que fica de fora</td></tr>
+          <tr><td>5</td><td>Roteiro da reunião de 30 minutos</td><td>Três perguntas: margem, turno e de onde vem o número</td></tr>
+          <tr><td>6</td><td>Uma data de palestra na ACIAP ou no CDL</td><td>Convite aceito</td></tr>
+          <tr><td>7</td><td>Um lead do analisador</td><td>Proposta de diagnóstico enviada</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fontes">
+    <h2>7. Fontes Consultadas</h2>
+    <ul style="font-size:.92rem; padding-left:1.1rem">
+      <li>Site institucional: <a href="https://www.veltrodigital.com.br/" target="_blank" rel="noopener">www.veltrodigital.com.br</a></li>
+      <li>Cadastro CNPJ da Veltro Digital: cnpjdobrasil.com.br (CNPJ 68.542.453/0001-83)</li>
+      <li>Empresas de Barra Mansa, Resende e Volta Redonda: CNPJá, Dabra CNPJ, RadarBRA, MestreGeo, BuscaSim e Leadjet</li>
+      <li>Anexos: Estrategia Veltro.xlsx, Detalhe Profissional.docx e Leandro_EM_Oliveira.pdf</li>
+    </ul>
+    <p style="font-size:.85rem;color:var(--muted)">Faturamentos e contatos devem ser validados antes de qualquer abordagem comercial. Os dados das fontes públicas podem estar desatualizados.</p>
+  </section>
+
+</main>
+
+<footer>Veltro Digital · Documentação executiva para uso interno · Volta Redonda e região · 9 de dezembro de 2026</footer>
+
+<script>
+  (function () {
+    var input = document.getElementById('busca');
+    var rows = document.querySelectorAll('#tabela tbody tr');
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      rows.forEach(function (tr) {
+        tr.style.display = tr.textContent.toLowerCase().indexOf(q) > -1 ? '' : 'none';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

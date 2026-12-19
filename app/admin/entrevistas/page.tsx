@@ -1,6 +1,23 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import {
+  AUTOMATICO_OPCOES,
+  CANAL_OPCOES,
+  CONFIANCA_OPCOES,
+  FOTO_ONDE_OPCOES,
+  FREQUENCIA_OPCOES,
+  LEMBRETE_OPCOES,
+  MEDICAMENTO_OPCOES,
+  PAGARIA_OPCOES,
+  PAGOU_OPCOES,
+  PREPARO_OPCOES,
+  QUEM_PAGA_OPCOES,
+  SIM_NAO_OPCOES,
+  TEMPO_OPCOES,
+  VALOR_OPCOES,
+  labelOf,
+} from '@/lib/discovery/campos';
 import { AdminPageLayout, useAdminSessionContext } from '../_components/AdminPageLayout';
 
 type Item = {
@@ -11,16 +28,31 @@ type Item = {
   conduzido_por: string;
   convite_clinica: 'opcao' | 'esperado' | 'obrigacao' | 'nao_sei';
   created_at: string;
+  tempo_acompanhamento: string;
+  foto_onde: string;
+  foto_comparou: string;
+  foto_teve_orientacao: string;
   foto_episodio: string;
   foto_orientacao: string;
+  canais: string;
   onde_guarda: string;
   pedido_profissional: string;
+  esqueceu_medicamento: string;
+  esquecimento_frequencia: string;
   esquecimento: string;
+  lembrete_tipo: string;
   lembrete_atual: string;
+  preparo_retorno: string;
   preparacao_consulta: string;
   limite_compartilhar: string;
   o_que_funciona: string;
+  ja_pagou: string;
   ja_pagou_ou_tentou: string;
+  pagaria: string;
+  valor_pagaria: string;
+  pagaria_por: string;
+  quem_deveria_pagar: string;
+  automatico_confianca: string;
   citacao: string;
   algo_mais: string;
   nota_interna: string;
@@ -30,20 +62,41 @@ const PERFIL = { tratamento: 'Tratamento clínico', pos: 'Pós-transplante' };
 const MOMENTO = { inicio: 'Início', meio: 'Meio', retorno: 'Retorno' };
 const CONVITE = { opcao: 'Opção', esperado: 'Esperado', obrigacao: 'Obrigação', nao_sei: 'Não soube dizer' };
 
-const PERGUNTAS: { key: keyof Item; label: string }[] = [
+const PERGUNTAS: { key: keyof Item; label: string; options?: readonly { id: string; label: string }[] }[] = [
+  { key: 'tempo_acompanhamento', label: 'Tempo de acompanhamento', options: TEMPO_OPCOES },
+  { key: 'foto_onde', label: 'Onde estava a foto', options: FOTO_ONDE_OPCOES },
+  { key: 'foto_comparou', label: 'Comparou com foto anterior', options: SIM_NAO_OPCOES },
+  { key: 'foto_teve_orientacao', label: 'Teve orientação para fotografar', options: SIM_NAO_OPCOES },
   { key: 'foto_episodio', label: 'Última foto' },
   { key: 'foto_orientacao', label: 'Como fotografou' },
-  { key: 'onde_guarda', label: 'Onde guarda' },
+  { key: 'canais', label: 'Onde guarda', options: CANAL_OPCOES },
+  { key: 'onde_guarda', label: 'Detalhe de onde guarda' },
   { key: 'pedido_profissional', label: 'O que levou ao profissional' },
-  { key: 'esquecimento', label: 'Esquecimento' },
-  { key: 'lembrete_atual', label: 'Como lembra' },
+  { key: 'esqueceu_medicamento', label: 'Esqueceu o medicamento', options: MEDICAMENTO_OPCOES },
+  { key: 'esquecimento_frequencia', label: 'Frequência do esquecimento', options: FREQUENCIA_OPCOES },
+  { key: 'esquecimento', label: 'Relato do esquecimento' },
+  { key: 'lembrete_tipo', label: 'Como lembra', options: LEMBRETE_OPCOES },
+  { key: 'lembrete_atual', label: 'Detalhe do lembrete' },
+  { key: 'preparo_retorno', label: 'Preparo do retorno', options: PREPARO_OPCOES },
   { key: 'preparacao_consulta', label: 'Preparação da consulta' },
   { key: 'limite_compartilhar', label: 'O que não compartilharia' },
   { key: 'o_que_funciona', label: 'O que já funciona' },
+  { key: 'ja_pagou', label: 'Já pagou ou tentou', options: PAGOU_OPCOES },
   { key: 'ja_pagou_ou_tentou', label: 'O que já pagou ou tentou' },
+  { key: 'pagaria', label: 'Pagaria por algo automático', options: PAGARIA_OPCOES },
+  { key: 'valor_pagaria', label: 'Quanto pagaria por mês', options: VALOR_OPCOES },
+  { key: 'pagaria_por', label: 'Pelo que pagaria', options: AUTOMATICO_OPCOES },
+  { key: 'quem_deveria_pagar', label: 'Quem deveria pagar', options: QUEM_PAGA_OPCOES },
+  { key: 'automatico_confianca', label: 'Confiança na leitura automática', options: CONFIANCA_OPCOES },
   { key: 'citacao', label: 'Citação' },
   { key: 'algo_mais', label: 'Algo mais' },
 ];
+
+function show(item: Item, pergunta: (typeof PERGUNTAS)[number]) {
+  const raw = String(item[pergunta.key] || '');
+  if (!raw) return 'Não respondido';
+  return pergunta.options ? labelOf(pergunta.options, raw) : raw;
+}
 
 function EntrevistasContent() {
   const { refreshSession } = useAdminSessionContext();
@@ -110,7 +163,7 @@ function EntrevistasContent() {
           {filtradas.length === 0 && <p className="lead">Nenhuma resposta neste filtro.</p>}
           {filtradas.map((item) => (
             <p key={item.id}>
-              <strong>{item.codigo}</strong> · {PERFIL[item.perfil]} · {String(item[pergunta.key] || 'Não respondido')}
+              <strong>{item.codigo}</strong> · {PERFIL[item.perfil]} · {show(item, pergunta)}
             </p>
           ))}
         </section>
@@ -136,7 +189,7 @@ function EntrevistasContent() {
               <p>Conduziu: {item.conduzido_por}</p>
               <p>Quando: {new Date(item.created_at).toLocaleString('pt-BR')}</p>
               {PERGUNTAS.map((pergunta) => (
-                <p key={pergunta.key}><strong>{pergunta.label}.</strong> {String(item[pergunta.key] || 'Não respondido')}</p>
+                <p key={pergunta.key}><strong>{pergunta.label}.</strong> {show(item, pergunta)}</p>
               ))}
               <p><strong>Convite.</strong> {CONVITE[item.convite_clinica]}</p>
               <p><strong>Nota interna.</strong> {item.nota_interna || '—'}</p>

@@ -2,6 +2,23 @@ import { NextRequest, NextResponse } from 'next/server';
 import { COOKIE_NAME, verifyAdminToken } from '@/lib/conformidade/admin-auth';
 import { isDbConfigured } from '@/lib/conformidade/db';
 import {
+  AUTOMATICO_OPCOES,
+  CANAL_OPCOES,
+  CONFIANCA_OPCOES,
+  FOTO_ONDE_OPCOES,
+  FREQUENCIA_OPCOES,
+  LEMBRETE_OPCOES,
+  MEDICAMENTO_OPCOES,
+  PAGARIA_OPCOES,
+  PAGOU_OPCOES,
+  PREPARO_OPCOES,
+  QUEM_PAGA_OPCOES,
+  SIM_NAO_OPCOES,
+  TEMPO_OPCOES,
+  VALOR_OPCOES,
+  labelOf,
+} from '@/lib/discovery/campos';
+import {
   CONVITE_LABEL,
   listEntrevistas,
   MOMENTO_LABEL,
@@ -9,6 +26,24 @@ import {
   SESSAO_PERGUNTAS,
   type EntrevistaRow,
 } from '@/lib/discovery/entrevistas';
+
+const CSV_OPTIONS: Partial<Record<keyof EntrevistaRow, readonly { id: string; label: string }[]>> = {
+  tempo_acompanhamento: TEMPO_OPCOES,
+  foto_onde: FOTO_ONDE_OPCOES,
+  foto_comparou: SIM_NAO_OPCOES,
+  foto_teve_orientacao: SIM_NAO_OPCOES,
+  canais: CANAL_OPCOES,
+  esqueceu_medicamento: MEDICAMENTO_OPCOES,
+  esquecimento_frequencia: FREQUENCIA_OPCOES,
+  lembrete_tipo: LEMBRETE_OPCOES,
+  preparo_retorno: PREPARO_OPCOES,
+  ja_pagou: PAGOU_OPCOES,
+  pagaria: PAGARIA_OPCOES,
+  valor_pagaria: VALOR_OPCOES,
+  pagaria_por: AUTOMATICO_OPCOES,
+  quem_deveria_pagar: QUEM_PAGA_OPCOES,
+  automatico_confianca: CONFIANCA_OPCOES,
+};
 
 function unauthorized() {
   return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
@@ -39,7 +74,11 @@ function toCsv(rows: EntrevistaRow[]): string {
       PERFIL_LABEL[row.perfil],
       MOMENTO_LABEL[row.momento],
       row.conduzido_por,
-      ...SESSAO_PERGUNTAS.map((item) => String(row[item.key] ?? '')),
+      ...SESSAO_PERGUNTAS.map((item) => {
+        const raw = String(row[item.key] ?? '');
+        const options = CSV_OPTIONS[item.key];
+        return options ? labelOf(options, raw) : raw;
+      }),
       CONVITE_LABEL[row.convite_clinica],
       row.nota_interna,
     ].map((value) => csvEscape(String(value)));

@@ -1,6 +1,22 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import {
+  AUTOMATICO_OPCOES,
+  CANAL_OPCOES,
+  CONFIANCA_OPCOES,
+  FOTO_ONDE_OPCOES,
+  FREQUENCIA_OPCOES,
+  LEMBRETE_OPCOES,
+  MEDICAMENTO_OPCOES,
+  PAGARIA_OPCOES,
+  PAGOU_OPCOES,
+  PREPARO_OPCOES,
+  QUEM_PAGA_OPCOES,
+  SIM_NAO_OPCOES,
+  TEMPO_OPCOES,
+  VALOR_OPCOES,
+} from '@/lib/discovery/campos';
 import './discovery.css';
 
 type Draft = {
@@ -8,17 +24,32 @@ type Draft = {
   momento: '' | 'inicio' | 'meio' | 'retorno';
   conduzido_por: string;
   termo_aceito: boolean;
+  tempo_acompanhamento: string;
+  foto_onde: string;
+  foto_comparou: string;
+  foto_teve_orientacao: string;
   foto_episodio: string;
   foto_orientacao: string;
+  canais: string;
   onde_guarda: string;
   pedido_profissional: string;
+  esqueceu_medicamento: string;
+  esquecimento_frequencia: string;
   esquecimento: string;
+  lembrete_tipo: string;
   lembrete_atual: string;
+  preparo_retorno: string;
   preparacao_consulta: string;
   limite_compartilhar: string;
   convite_clinica: 'opcao' | 'esperado' | 'obrigacao' | 'nao_sei';
   o_que_funciona: string;
+  ja_pagou: string;
   ja_pagou_ou_tentou: string;
+  pagaria: string;
+  valor_pagaria: string;
+  pagaria_por: string;
+  quem_deveria_pagar: string;
+  automatico_confianca: string;
   citacao: string;
   algo_mais: string;
   nota_interna: string;
@@ -29,24 +60,79 @@ const EMPTY: Draft = {
   momento: '',
   conduzido_por: '',
   termo_aceito: false,
+  tempo_acompanhamento: '',
+  foto_onde: '',
+  foto_comparou: '',
+  foto_teve_orientacao: '',
   foto_episodio: '',
   foto_orientacao: '',
+  canais: '',
   onde_guarda: '',
   pedido_profissional: '',
+  esqueceu_medicamento: '',
+  esquecimento_frequencia: '',
   esquecimento: '',
+  lembrete_tipo: '',
   lembrete_atual: '',
+  preparo_retorno: '',
   preparacao_consulta: '',
   limite_compartilhar: '',
   convite_clinica: 'nao_sei',
   o_que_funciona: '',
+  ja_pagou: '',
   ja_pagou_ou_tentou: '',
+  pagaria: '',
+  valor_pagaria: '',
+  pagaria_por: '',
+  quem_deveria_pagar: '',
+  automatico_confianca: '',
   citacao: '',
   algo_mais: '',
   nota_interna: '',
 };
 
 const DRAFT_KEY = 'veltro-discovery-capilar-rascunho';
-const STEPS = ['Acesso', 'Termo', 'Jornada', 'Foto', 'Onde guarda', 'Retorno', 'Limite', 'Enviar'];
+const STEPS = ['Acesso', 'Termo', 'Jornada', 'Foto', 'Onde guarda', 'Medicamento', 'Retorno', 'Pagamento', 'Enviar'];
+
+function selected(value: string, id: string) {
+  return value.split(',').includes(id);
+}
+
+function toggle(value: string, id: string) {
+  const current = value.split(',').filter(Boolean);
+  const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
+  return next.join(',');
+}
+
+function Choices({
+  options,
+  value,
+  onChange,
+  multiple = false,
+}: {
+  options: readonly { id: string; label: string }[];
+  value: string;
+  onChange: (value: string) => void;
+  multiple?: boolean;
+}) {
+  return (
+    <div className="disc-choices">
+      {options.map((option) => {
+        const on = multiple ? selected(value, option.id) : value === option.id;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            className={`disc-choice${on ? ' is-on' : ''}`}
+            onClick={() => onChange(multiple ? toggle(value, option.id) : option.id)}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function DiscoveryCapilarPage() {
   const [unlocked, setUnlocked] = useState(false);
@@ -145,6 +231,8 @@ export default function DiscoveryCapilarPage() {
     setError('');
   }
 
+  const lastStep = STEPS.length - 1;
+
   return (
     <div className="disc-shell">
       <div className="disc-wrap">
@@ -224,6 +312,8 @@ export default function DiscoveryCapilarPage() {
                   <button type="button" className={`disc-choice${draft.momento === 'meio' ? ' is-on' : ''}`} onClick={() => patch({ momento: 'meio' })}>Meio do acompanhamento</button>
                   <button type="button" className={`disc-choice${draft.momento === 'retorno' ? ' is-on' : ''}`} onClick={() => patch({ momento: 'retorno' })}>Perto de um retorno</button>
                 </div>
+                <p className="disc-say">Há quanto tempo você acompanha o cabelo com algum cuidado ou tratamento?</p>
+                <Choices options={TEMPO_OPCOES} value={draft.tempo_acompanhamento} onChange={(value) => patch({ tempo_acompanhamento: value })} />
                 <label htmlFor="quem">Quem está conduzindo</label>
                 <input id="quem" value={draft.conduzido_por} onChange={(e) => patch({ conduzido_por: e.target.value })} />
               </>
@@ -232,41 +322,51 @@ export default function DiscoveryCapilarPage() {
             {unlocked && step === 3 && (
               <>
                 <h1>A última foto</h1>
-                <p className="disc-say">Conte a última vez que você precisou mostrar ou achar uma foto da evolução do seu cabelo. O que você estava tentando fazer?</p>
-                <p className="disc-hint">Aprofunde: onde estava, quanto tempo levou, se pediram outra foto. Se nunca precisou, registre isso.</p>
-                <textarea value={draft.foto_episodio} onChange={(e) => patch({ foto_episodio: e.target.value })} />
-                <p className="disc-say">Como você escolheu a região, o ângulo e a luz? Chegou a comparar com uma foto anterior? Alguém tinha explicado como fotografar?</p>
-                <textarea value={draft.foto_orientacao} onChange={(e) => patch({ foto_orientacao: e.target.value })} />
+                <p className="disc-say">Da última vez que precisou de uma foto da evolução, onde ela estava?</p>
+                <Choices options={FOTO_ONDE_OPCOES} value={draft.foto_onde} onChange={(value) => patch({ foto_onde: value })} />
+                <p className="disc-say">Nessa vez, você conseguiu comparar com uma foto anterior?</p>
+                <Choices options={SIM_NAO_OPCOES} value={draft.foto_comparou} onChange={(value) => patch({ foto_comparou: value })} />
+                <p className="disc-say">Alguém tinha explicado como fotografar: região, ângulo e luz?</p>
+                <Choices options={SIM_NAO_OPCOES} value={draft.foto_teve_orientacao} onChange={(value) => patch({ foto_teve_orientacao: value })} />
+                <p className="disc-hint">Se quiser, registre o que aconteceu, nas palavras da pessoa.</p>
+                <textarea value={draft.foto_episodio} onChange={(e) => patch({ foto_episodio: e.target.value })} placeholder="O que aconteceu nessa vez" />
+                <textarea value={draft.foto_orientacao} onChange={(e) => patch({ foto_orientacao: e.target.value })} placeholder="Como escolheu região, ângulo e luz" />
               </>
             )}
 
             {unlocked && step === 4 && (
               <>
                 <h1>Onde a informação mora</h1>
-                <p className="disc-say">Hoje, onde ficam as orientações do tratamento, os remédios, os sintomas e os exames?</p>
-                <p className="disc-hint">Anote o caminho: galeria, conversa, papel, pasta da clínica. Não abra o conteúdo.</p>
-                <textarea value={draft.onde_guarda} onChange={(e) => patch({ onde_guarda: e.target.value })} />
-                <p className="disc-say">Da última vez que o profissional pediu alguma dessas informações, o que você conseguiu levar e o que ficou para trás?</p>
+                <p className="disc-say">Hoje, onde ficam as orientações, os remédios, os sintomas e os exames? Pode marcar mais de um.</p>
+                <Choices multiple options={CANAL_OPCOES} value={draft.canais} onChange={(value) => patch({ canais: value })} />
+                <textarea value={draft.onde_guarda} onChange={(e) => patch({ onde_guarda: e.target.value })} placeholder="Detalhe, se a pessoa quiser contar" />
+                <p className="disc-say">Da última vez que o profissional pediu alguma dessas informações, o que ficou para trás?</p>
                 <textarea value={draft.pedido_profissional} onChange={(e) => patch({ pedido_profissional: e.target.value })} />
               </>
             )}
 
             {unlocked && step === 5 && (
               <>
-                <h1>Esquecimento e retorno</h1>
-                <p className="disc-say">Conte uma ocasião recente em que você esqueceu um cuidado, um registro ou um retorno. O que aconteceu?</p>
-                <textarea value={draft.esquecimento} onChange={(e) => patch({ esquecimento: e.target.value })} />
-                <p className="disc-say">Como você lembra hoje? Um lembrete já atrapalhou ou foi visto por outra pessoa?</p>
-                <textarea value={draft.lembrete_atual} onChange={(e) => patch({ lembrete_atual: e.target.value })} />
-                <p className="disc-say">Como foi a preparação para a última consulta ou retorno? O que você gostaria de ter tido à mão e não tinha?</p>
-                <textarea value={draft.preparacao_consulta} onChange={(e) => patch({ preparacao_consulta: e.target.value })} />
+                <h1>Medicamento e lembrete</h1>
+                <p className="disc-say">Você já esqueceu de tomar algum medicamento do tratamento do cabelo?</p>
+                <Choices options={MEDICAMENTO_OPCOES} value={draft.esqueceu_medicamento} onChange={(value) => patch({ esqueceu_medicamento: value })} />
+                <p className="disc-say">Com que frequência isso acontece?</p>
+                <Choices options={FREQUENCIA_OPCOES} value={draft.esquecimento_frequencia} onChange={(value) => patch({ esquecimento_frequencia: value })} />
+                <p className="disc-say">Como você lembra hoje?</p>
+                <Choices options={LEMBRETE_OPCOES} value={draft.lembrete_tipo} onChange={(value) => patch({ lembrete_tipo: value })} />
+                <p className="disc-hint">Se houve esquecimento, pergunte o que aconteceu depois. Não oriente dose nem tratamento.</p>
+                <textarea value={draft.esquecimento} onChange={(e) => patch({ esquecimento: e.target.value })} placeholder="O que aconteceu quando esqueceu" />
+                <textarea value={draft.lembrete_atual} onChange={(e) => patch({ lembrete_atual: e.target.value })} placeholder="Detalhe do lembrete, se houver" />
               </>
             )}
 
             {unlocked && step === 6 && (
               <>
-                <h1>Limite e o que já funciona</h1>
-                <p className="disc-say">O que você não gostaria de registrar ou de compartilhar? Com quem, e por quê?</p>
+                <h1>Retorno e limite</h1>
+                <p className="disc-say">No último retorno ou consulta, como você chegou com as informações?</p>
+                <Choices options={PREPARO_OPCOES} value={draft.preparo_retorno} onChange={(value) => patch({ preparo_retorno: value })} />
+                <textarea value={draft.preparacao_consulta} onChange={(e) => patch({ preparacao_consulta: e.target.value })} placeholder="O que faltou, se faltou" />
+                <p className="disc-say">O que você não gostaria de registrar ou de compartilhar?</p>
                 <textarea value={draft.limite_compartilhar} onChange={(e) => patch({ limite_compartilhar: e.target.value })} />
                 <p className="disc-say">Se a clínica convidasse você a organizar esse acompanhamento, isso soaria como opção, como esperado, ou como obrigação?</p>
                 <div className="disc-choices">
@@ -277,12 +377,30 @@ export default function DiscoveryCapilarPage() {
                 </div>
                 <p className="disc-say">O que no acompanhamento de hoje funciona bem e não deveria mudar?</p>
                 <textarea value={draft.o_que_funciona} onChange={(e) => patch({ o_que_funciona: e.target.value })} />
-                <p className="disc-say">Você já pagou ou já tentou alguma coisa para acompanhar o cabelo entre uma consulta e outra? O que foi, e o que aconteceu depois?</p>
-                <textarea value={draft.ja_pagou_ou_tentou} onChange={(e) => patch({ ja_pagou_ou_tentou: e.target.value })} />
               </>
             )}
 
             {unlocked && step === 7 && (
+              <>
+                <h1>Pagamento</h1>
+                <p className="disc-hint">Não apresente aplicativo, não sugira preço e não diga que algo será lançado. Registre só o que a pessoa responder.</p>
+                <p className="disc-say">Você já pagou ou já tentou alguma coisa para acompanhar o cabelo entre uma consulta e outra?</p>
+                <Choices options={PAGOU_OPCOES} value={draft.ja_pagou} onChange={(value) => patch({ ja_pagou: value })} />
+                <textarea value={draft.ja_pagou_ou_tentou} onChange={(e) => patch({ ja_pagou_ou_tentou: e.target.value })} placeholder="O que foi, e o que aconteceu depois" />
+                <p className="disc-say">Se existisse um jeito automático de lembrar o cuidado, organizar as fotos e preparar o retorno, você pagaria por isso?</p>
+                <Choices options={PAGARIA_OPCOES} value={draft.pagaria} onChange={(value) => patch({ pagaria: value })} />
+                <p className="disc-say">Se pagasse, quanto por mês faria sentido?</p>
+                <Choices options={VALOR_OPCOES} value={draft.valor_pagaria} onChange={(value) => patch({ valor_pagaria: value })} />
+                <p className="disc-say">Pelo que você pagaria? Pode marcar mais de um.</p>
+                <Choices multiple options={AUTOMATICO_OPCOES} value={draft.pagaria_por} onChange={(value) => patch({ pagaria_por: value })} />
+                <p className="disc-say">Quem deveria pagar por isso?</p>
+                <Choices options={QUEM_PAGA_OPCOES} value={draft.quem_deveria_pagar} onChange={(value) => patch({ quem_deveria_pagar: value })} />
+                <p className="disc-say">Você confiaria em uma leitura automática da foto, sem o médico olhar?</p>
+                <Choices options={CONFIANCA_OPCOES} value={draft.automatico_confianca} onChange={(value) => patch({ automatico_confianca: value })} />
+              </>
+            )}
+
+            {unlocked && step === 8 && (
               <>
                 <h1>Fechar a ficha</h1>
                 <p className="disc-say">Tem alguma coisa do acompanhamento que eu não perguntei e que faz diferença para você?</p>
@@ -291,7 +409,7 @@ export default function DiscoveryCapilarPage() {
                 <textarea id="citacao" value={draft.citacao} onChange={(e) => patch({ citacao: e.target.value })} />
                 <label htmlFor="nota">Nota interna, depois da conversa. Não misture com a fala.</label>
                 <textarea id="nota" value={draft.nota_interna} onChange={(e) => patch({ nota_interna: e.target.value })} />
-                <p className="disc-hint">Não registre nome, telefone, foto nem prontuário.</p>
+                <p className="disc-hint">Não registre nome, telefone, foto nem prontuário. A resposta de preço é intenção declarada, não compra.</p>
               </>
             )}
 
@@ -304,7 +422,7 @@ export default function DiscoveryCapilarPage() {
                     Voltar
                   </button>
                 )}
-                {step < 7 ? (
+                {step < lastStep ? (
                   <button type="button" className="btn" onClick={next}>Continuar</button>
                 ) : (
                   <button type="button" className="btn" onClick={submit} disabled={saving}>

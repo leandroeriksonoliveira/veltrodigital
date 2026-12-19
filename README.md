@@ -36,7 +36,10 @@ npm run dev
 ```
 
 - Público: http://localhost:3000/analisador  
-- Admin: http://localhost:3000/admin (menu) · `/admin/reports` · `/admin/consultations` (export Excel/CSV)  
+- Admin: http://localhost:3000/admin (menu) · `/admin/reports` · `/admin/consultations` (export Excel/CSV)
+- Discovery: o link da coleta é http://localhost:3000/discovery/capilar e abre só o formulário, com o código `DISCOVERY_FORM_CODE`. As respostas ficam em `/admin/entrevistas`, com a senha do admin. O admin também consegue abrir o formulário.
+
+Schema das entrevistas: `db/discovery-entrevistas.sql`. Não grave nome, telefone, foto nem prontuário.  
 
 ## Separação de relatórios
 

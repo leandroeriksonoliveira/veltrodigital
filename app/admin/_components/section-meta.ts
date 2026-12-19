@@ -19,4 +19,9 @@ export const SECTION_META: Record<
     title: 'Últimos sites consultados',
     lead: 'URLs analisadas no formulário público, com e-mail e WhatsApp. Selecione para exportar (Excel) ou excluir da base.',
   },
+  entrevistas: {
+    tag: 'Uso interno · discovery',
+    title: 'Entrevistas do Discovery A',
+    lead: 'Respostas salvas no Postgres, sem nome de paciente. O link enviado para a coleta abre só o formulário.',
+  },
 };

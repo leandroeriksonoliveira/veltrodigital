@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-export type AdminSection = 'home' | 'reports' | 'consultations';
+export type AdminSection = 'home' | 'reports' | 'consultations' | 'entrevistas';
 
 type Props = {
   active: AdminSection;
@@ -14,6 +14,7 @@ const LINKS: { id: AdminSection; href: string; label: string }[] = [
   { id: 'home', href: '/admin', label: 'Início' },
   { id: 'reports', href: '/admin/reports', label: 'Leads' },
   { id: 'consultations', href: '/admin/consultations', label: 'Consultas' },
+  { id: 'entrevistas', href: '/admin/entrevistas', label: 'Entrevistas' },
 ];
 
 export function AdminNav({ active, authed, onLogout }: Props) {

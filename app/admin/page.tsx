@@ -21,6 +21,13 @@ const OPTIONS = [
       'Últimas URLs analisadas pelos clientes. Exporte para Excel (slug, nome, site, instagram, conselho, observação, prioridade).',
     tag: 'Exportação',
   },
+  {
+    href: '/admin/entrevistas',
+    title: 'Entrevistas do discovery',
+    description:
+      'Respostas da coleta capilar, organizadas para a sessão. O entrevistador recebe só o link do formulário.',
+    tag: 'Discovery A',
+  },
 ] as const;
 
 export default function AdminHomePage() {
